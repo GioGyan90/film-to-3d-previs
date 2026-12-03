@@ -1,0 +1,22 @@
+{
+  "name": "3d-animation-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node server.mjs",
+    "studio": "node scripts/studio.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright-core": "1.58.2"
+  },
+  "description": "Local Three.js workbench and CLI for two-character animation previz",
+  "engines": {
+    "node": ">=22"
+  }
+}

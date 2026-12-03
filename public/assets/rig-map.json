@@ -1,0 +1,2489 @@
+{
+  "format": 1,
+  "source": "robot-duel-still-holds-15s.blend",
+  "attribution": "Kenney Blocky Characters (CC0), adapted in the original 3DAnimationStudio red/blue prototype.",
+  "sourceAssetUrl": "https://kenney.nl/assets/blocky-characters",
+  "coordinateSystem": {
+    "up": "+Y",
+    "forward": "+Z",
+    "anatomicalLeft": "+X",
+    "floor": 0,
+    "units": "m"
+  },
+  "roles": {
+    "blue": {
+      "file": "assets/blue.glb",
+      "sourceRig": "ARM-Blue",
+      "rootNode": "Blue_Rig",
+      "joints": {
+        "root": "root",
+        "pelvis": "pelvis",
+        "chest": "chest",
+        "neck": "neck",
+        "head": "head",
+        "clavicleL": "clavicleL",
+        "upperArmL": "upperArmL",
+        "forearmL": "forearmL",
+        "handL": "handL",
+        "thumb01L": "thumb01L",
+        "thumb02L": "thumb02L",
+        "index01L": "index01L",
+        "index02L": "index02L",
+        "index03L": "index03L",
+        "middle01L": "middle01L",
+        "middle02L": "middle02L",
+        "middle03L": "middle03L",
+        "ring01L": "ring01L",
+        "ring02L": "ring02L",
+        "ring03L": "ring03L",
+        "little01L": "little01L",
+        "little02L": "little02L",
+        "little03L": "little03L",
+        "clavicleR": "clavicleR",
+        "upperArmR": "upperArmR",
+        "forearmR": "forearmR",
+        "handR": "handR",
+        "thumb01R": "thumb01R",
+        "thumb02R": "thumb02R",
+        "index01R": "index01R",
+        "index02R": "index02R",
+        "index03R": "index03R",
+        "middle01R": "middle01R",
+        "middle02R": "middle02R",
+        "middle03R": "middle03R",
+        "ring01R": "ring01R",
+        "ring02R": "ring02R",
+        "ring03R": "ring03R",
+        "little01R": "little01R",
+        "little02R": "little02R",
+        "little03R": "little03R",
+        "thighL": "thighL",
+        "shinL": "shinL",
+        "footL": "footL",
+        "thighR": "thighR",
+        "shinR": "shinR",
+        "footR": "footR"
+      },
+      "sourceJointNames": {
+        "root": "root",
+        "pelvis": "pelvis",
+        "chest": "chest",
+        "neck": "neck",
+        "head": "head",
+        "clavicleL": "clavicle.L",
+        "upperArmL": "upper_arm.L",
+        "forearmL": "forearm.L",
+        "handL": "hand.L",
+        "thumb01L": "thumb.01.L",
+        "thumb02L": "thumb.02.L",
+        "index01L": "index.01.L",
+        "index02L": "index.02.L",
+        "index03L": "index.03.L",
+        "middle01L": "middle.01.L",
+        "middle02L": "middle.02.L",
+        "middle03L": "middle.03.L",
+        "ring01L": "ring.01.L",
+        "ring02L": "ring.02.L",
+        "ring03L": "ring.03.L",
+        "little01L": "little.01.L",
+        "little02L": "little.02.L",
+        "little03L": "little.03.L",
+        "clavicleR": "clavicle.R",
+        "upperArmR": "upper_arm.R",
+        "forearmR": "forearm.R",
+        "handR": "hand.R",
+        "thumb01R": "thumb.01.R",
+        "thumb02R": "thumb.02.R",
+        "index01R": "index.01.R",
+        "index02R": "index.02.R",
+        "index03R": "index.03.R",
+        "middle01R": "middle.01.R",
+        "middle02R": "middle.02.R",
+        "middle03R": "middle.03.R",
+        "ring01R": "ring.01.R",
+        "ring02R": "ring.02.R",
+        "ring03R": "ring.03.R",
+        "little01R": "little.01.R",
+        "little02R": "little.02.R",
+        "little03R": "little.03.R",
+        "thighL": "thigh.L",
+        "shinL": "shin.L",
+        "footL": "foot.L",
+        "thighR": "thigh.R",
+        "shinR": "shin.R",
+        "footR": "foot.R"
+      },
+      "rest": {
+        "root": {
+          "parent": null,
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end": [
+            0.0,
+            0.24,
+            0.0
+          ]
+        },
+        "pelvis": {
+          "parent": "root",
+          "position": [
+            0.0,
+            0.88,
+            0.0
+          ],
+          "end": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "chest": {
+          "parent": "pelvis",
+          "position": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "end": [
+            0.0,
+            1.47,
+            0.0
+          ]
+        },
+        "neck": {
+          "parent": "chest",
+          "position": [
+            0.0,
+            1.47,
+            0.0
+          ],
+          "end": [
+            0.0,
+            1.54,
+            0.0
+          ]
+        },
+        "head": {
+          "parent": "neck",
+          "position": [
+            0.0,
+            1.54,
+            0.0
+          ],
+          "end": [
+            0.0,
+            1.8,
+            0.0
+          ]
+        },
+        "clavicleL": {
+          "parent": "chest",
+          "position": [
+            0.054,
+            1.4450001,
+            0.0
+          ],
+          "end": [
+            0.226,
+            1.429,
+            0.0
+          ]
+        },
+        "upperArmL": {
+          "parent": "clavicleL",
+          "position": [
+            0.226,
+            1.429,
+            0.0
+          ],
+          "end": [
+            0.529,
+            1.326,
+            1e-07
+          ]
+        },
+        "forearmL": {
+          "parent": "upperArmL",
+          "position": [
+            0.529,
+            1.326,
+            1e-07
+          ],
+          "end": [
+            0.798,
+            1.22,
+            1e-07
+          ]
+        },
+        "handL": {
+          "parent": "forearmL",
+          "position": [
+            0.798,
+            1.22,
+            1e-07
+          ],
+          "end": [
+            0.925,
+            1.17,
+            1e-07
+          ]
+        },
+        "thumb01L": {
+          "parent": "handL",
+          "position": [
+            0.8396666,
+            1.2412107,
+            0.0050001
+          ],
+          "end": [
+            0.8677382,
+            1.2583498,
+            0.0076905
+          ]
+        },
+        "thumb02L": {
+          "parent": "thumb01L",
+          "position": [
+            0.8677382,
+            1.2583498,
+            0.0076905
+          ],
+          "end": [
+            0.8928766,
+            1.2644521,
+            0.0103023
+          ]
+        },
+        "index01L": {
+          "parent": "handL",
+          "position": [
+            0.8798899,
+            1.2205385,
+            0.0020001
+          ],
+          "end": [
+            0.9121626,
+            1.2098393,
+            0.0020001
+          ]
+        },
+        "index02L": {
+          "parent": "index01L",
+          "position": [
+            0.9121626,
+            1.2098393,
+            0.0020001
+          ],
+          "end": [
+            0.9339452,
+            1.2024585,
+            0.0017934
+          ]
+        },
+        "index03L": {
+          "parent": "index02L",
+          "position": [
+            0.9339452,
+            1.2024585,
+            0.0017934
+          ],
+          "end": [
+            0.9500068,
+            1.1968979,
+            0.0014707
+          ]
+        },
+        "middle01L": {
+          "parent": "handL",
+          "position": [
+            0.8762852,
+            1.2004635,
+            0.0030001
+          ],
+          "end": [
+            0.9099128,
+            1.1876111,
+            0.0030001
+          ]
+        },
+        "middle02L": {
+          "parent": "middle01L",
+          "position": [
+            0.9099128,
+            1.1876111,
+            0.0030001
+          ],
+          "end": [
+            0.9341873,
+            1.1783001,
+            0.0027662
+          ]
+        },
+        "middle03L": {
+          "parent": "middle02L",
+          "position": [
+            0.9341873,
+            1.1783001,
+            0.0027662
+          ],
+          "end": [
+            0.9528487,
+            1.1711164,
+            0.0023862
+          ]
+        },
+        "ring01L": {
+          "parent": "handL",
+          "position": [
+            0.8658007,
+            1.1820223,
+            0.0010001
+          ],
+          "end": [
+            0.8961563,
+            1.1690787,
+            0.0010001
+          ]
+        },
+        "ring02L": {
+          "parent": "ring01L",
+          "position": [
+            0.8961563,
+            1.1690787,
+            0.0010001
+          ],
+          "end": [
+            0.9182637,
+            1.1597396,
+            0.0007842
+          ]
+        },
+        "ring03L": {
+          "parent": "ring02L",
+          "position": [
+            0.9182637,
+            1.1597396,
+            0.0007842
+          ],
+          "end": [
+            0.9348654,
+            1.1527921,
+            0.0004424
+          ]
+        },
+        "little01L": {
+          "parent": "handL",
+          "position": [
+            0.8510302,
+            1.1663433,
+            -0.0009999
+          ],
+          "end": [
+            0.8752372,
+            1.1543841,
+            -0.0009999
+          ]
+        },
+        "little02L": {
+          "parent": "little01L",
+          "position": [
+            0.8752372,
+            1.1543841,
+            -0.0009999
+          ],
+          "end": [
+            0.8923545,
+            1.1461397,
+            -0.0011704
+          ]
+        },
+        "little03L": {
+          "parent": "little02L",
+          "position": [
+            0.8923545,
+            1.1461397,
+            -0.0011704
+          ],
+          "end": [
+            0.9059309,
+            1.1397679,
+            -0.0014548
+          ]
+        },
+        "clavicleR": {
+          "parent": "chest",
+          "position": [
+            -0.054,
+            1.4450001,
+            -0.0
+          ],
+          "end": [
+            -0.226,
+            1.429,
+            -0.0
+          ]
+        },
+        "upperArmR": {
+          "parent": "clavicleR",
+          "position": [
+            -0.226,
+            1.429,
+            -0.0
+          ],
+          "end": [
+            -0.529,
+            1.326,
+            -1e-07
+          ]
+        },
+        "forearmR": {
+          "parent": "upperArmR",
+          "position": [
+            -0.529,
+            1.326,
+            -1e-07
+          ],
+          "end": [
+            -0.798,
+            1.22,
+            -1e-07
+          ]
+        },
+        "handR": {
+          "parent": "forearmR",
+          "position": [
+            -0.798,
+            1.22,
+            -1e-07
+          ],
+          "end": [
+            -0.925,
+            1.17,
+            -1e-07
+          ]
+        },
+        "thumb01R": {
+          "parent": "handR",
+          "position": [
+            -0.8396666,
+            1.2412107,
+            0.0049999
+          ],
+          "end": [
+            -0.8677382,
+            1.2583498,
+            0.0076902
+          ]
+        },
+        "thumb02R": {
+          "parent": "thumb01R",
+          "position": [
+            -0.8677382,
+            1.2583498,
+            0.0076902
+          ],
+          "end": [
+            -0.8928766,
+            1.2644521,
+            0.010302
+          ]
+        },
+        "index01R": {
+          "parent": "handR",
+          "position": [
+            -0.8798899,
+            1.2205385,
+            0.0019999
+          ],
+          "end": [
+            -0.9121626,
+            1.2098393,
+            0.0019999
+          ]
+        },
+        "index02R": {
+          "parent": "index01R",
+          "position": [
+            -0.9121626,
+            1.2098393,
+            0.0019999
+          ],
+          "end": [
+            -0.9339452,
+            1.2024585,
+            0.0017931
+          ]
+        },
+        "index03R": {
+          "parent": "index02R",
+          "position": [
+            -0.9339452,
+            1.2024585,
+            0.0017931
+          ],
+          "end": [
+            -0.9500068,
+            1.1968979,
+            0.0014704
+          ]
+        },
+        "middle01R": {
+          "parent": "handR",
+          "position": [
+            -0.8762852,
+            1.2004635,
+            0.0029999
+          ],
+          "end": [
+            -0.9099128,
+            1.1876111,
+            0.0029999
+          ]
+        },
+        "middle02R": {
+          "parent": "middle01R",
+          "position": [
+            -0.9099128,
+            1.1876111,
+            0.0029999
+          ],
+          "end": [
+            -0.9341873,
+            1.1783001,
+            0.0027659
+          ]
+        },
+        "middle03R": {
+          "parent": "middle02R",
+          "position": [
+            -0.9341873,
+            1.1783001,
+            0.0027659
+          ],
+          "end": [
+            -0.9528487,
+            1.1711164,
+            0.002386
+          ]
+        },
+        "ring01R": {
+          "parent": "handR",
+          "position": [
+            -0.8658007,
+            1.1820223,
+            0.0009999
+          ],
+          "end": [
+            -0.8961563,
+            1.1690787,
+            0.0009999
+          ]
+        },
+        "ring02R": {
+          "parent": "ring01R",
+          "position": [
+            -0.8961563,
+            1.1690787,
+            0.0009999
+          ],
+          "end": [
+            -0.9182637,
+            1.1597396,
+            0.0007839
+          ]
+        },
+        "ring03R": {
+          "parent": "ring02R",
+          "position": [
+            -0.9182637,
+            1.1597396,
+            0.0007839
+          ],
+          "end": [
+            -0.9348654,
+            1.1527921,
+            0.0004421
+          ]
+        },
+        "little01R": {
+          "parent": "handR",
+          "position": [
+            -0.8510302,
+            1.1663433,
+            -0.0010001
+          ],
+          "end": [
+            -0.8752372,
+            1.1543841,
+            -0.0010001
+          ]
+        },
+        "little02R": {
+          "parent": "little01R",
+          "position": [
+            -0.8752372,
+            1.1543841,
+            -0.0010001
+          ],
+          "end": [
+            -0.8923545,
+            1.1461397,
+            -0.0011707
+          ]
+        },
+        "little03R": {
+          "parent": "little02R",
+          "position": [
+            -0.8923545,
+            1.1461397,
+            -0.0011707
+          ],
+          "end": [
+            -0.9059309,
+            1.1397679,
+            -0.001455
+          ]
+        },
+        "thighL": {
+          "parent": "pelvis",
+          "position": [
+            0.112,
+            0.899,
+            0.0
+          ],
+          "end": [
+            0.126,
+            0.4950001,
+            0.019
+          ]
+        },
+        "shinL": {
+          "parent": "thighL",
+          "position": [
+            0.126,
+            0.4950001,
+            0.019
+          ],
+          "end": [
+            0.136,
+            0.102,
+            0.0
+          ]
+        },
+        "footL": {
+          "parent": "shinL",
+          "position": [
+            0.136,
+            0.102,
+            0.0
+          ],
+          "end": [
+            0.136,
+            0.052,
+            0.128
+          ]
+        },
+        "thighR": {
+          "parent": "pelvis",
+          "position": [
+            -0.112,
+            0.899,
+            -0.0
+          ],
+          "end": [
+            -0.126,
+            0.4950001,
+            0.019
+          ]
+        },
+        "shinR": {
+          "parent": "thighR",
+          "position": [
+            -0.126,
+            0.4950001,
+            0.019
+          ],
+          "end": [
+            -0.136,
+            0.1020001,
+            -0.0
+          ]
+        },
+        "footR": {
+          "parent": "shinR",
+          "position": [
+            -0.136,
+            0.1020001,
+            -0.0
+          ],
+          "end": [
+            -0.136,
+            0.0520001,
+            0.128
+          ]
+        }
+      },
+      "surfaces": {
+        "chest": {
+          "node": "blue_chest",
+          "source": "GEO-Blue-chest",
+          "bounds": {
+            "min": [
+              -0.198,
+              0.994,
+              -0.109
+            ],
+            "max": [
+              0.198,
+              1.4760001,
+              0.109
+            ]
+          }
+        },
+        "pelvis": {
+          "node": "blue_pelvis",
+          "source": "GEO-Blue-pelvis",
+          "bounds": {
+            "min": [
+              -0.136,
+              0.8595,
+              -0.092
+            ],
+            "max": [
+              0.136,
+              1.0105,
+              0.092
+            ]
+          }
+        },
+        "neck": {
+          "node": "blue_neck",
+          "source": "GEO-Blue-neck",
+          "bounds": {
+            "min": [
+              -0.0475,
+              1.4495,
+              -0.0445
+            ],
+            "max": [
+              0.0475,
+              1.5605,
+              0.0445
+            ]
+          }
+        },
+        "chest_badge": {
+          "node": "blue_chest_badge",
+          "source": "GEO-Blue-chest_badge",
+          "bounds": {
+            "min": [
+              -0.081,
+              1.2590001,
+              0.1085
+            ],
+            "max": [
+              0.081,
+              1.313,
+              0.1155
+            ]
+          }
+        },
+        "head": {
+          "node": "blue_head",
+          "source": "GEO-Blue-head",
+          "bounds": {
+            "min": [
+              -0.1509999,
+              1.527,
+              -0.1459999
+            ],
+            "max": [
+              0.1509999,
+              1.835,
+              0.146
+            ]
+          }
+        },
+        "visor": {
+          "node": "blue_visor",
+          "source": "GEO-Blue-visor",
+          "bounds": {
+            "min": [
+              -0.087,
+              1.6545,
+              0.117775
+            ],
+            "max": [
+              0.087,
+              1.7115,
+              0.1479877
+            ]
+          }
+        },
+        "clavicleL": {
+          "node": "blue_clavicle_L",
+          "source": "GEO-Blue-clavicle.L",
+          "bounds": {
+            "min": [
+              0.0280191,
+              1.3831514,
+              -0.0525
+            ],
+            "max": [
+              0.2519809,
+              1.4908487,
+              0.0525
+            ]
+          }
+        },
+        "upperArmL": {
+          "node": "blue_upper_arm_L",
+          "source": "GEO-Blue-upper_arm.L",
+          "bounds": {
+            "min": [
+              0.1959714,
+              1.267224,
+              -0.0585
+            ],
+            "max": [
+              0.5590286,
+              1.4877762,
+              0.0585001
+            ]
+          }
+        },
+        "forearmL": {
+          "node": "blue_forearm_L",
+          "source": "GEO-Blue-forearm.L",
+          "bounds": {
+            "min": [
+              0.4982215,
+              1.1658257,
+              -0.0544999
+            ],
+            "max": [
+              0.8287783,
+              1.3801743,
+              0.0545001
+            ]
+          }
+        },
+        "handL": {
+          "node": "blue_hand_L",
+          "source": "GEO-Blue-hand.L",
+          "bounds": {
+            "min": [
+              0.7817641,
+              1.1347401,
+              -0.0229999
+            ],
+            "max": [
+              0.9563202,
+              1.2733142,
+              0.0230001
+            ]
+          }
+        },
+        "thighL": {
+          "node": "blue_thigh_L",
+          "source": "GEO-Blue-thigh.L",
+          "bounds": {
+            "min": [
+              0.0451004,
+              0.4656114,
+              -0.0680529
+            ],
+            "max": [
+              0.1928996,
+              0.9283887,
+              0.0870529
+            ]
+          }
+        },
+        "shinL": {
+          "node": "blue_shin_L",
+          "source": "GEO-Blue-shin.L",
+          "bounds": {
+            "min": [
+              0.0671422,
+              0.0857067,
+              -0.0590111
+            ],
+            "max": [
+              0.1948578,
+              0.5112933,
+              0.0780111
+            ]
+          }
+        },
+        "footL": {
+          "node": "blue_foot_L",
+          "source": "GEO-Blue-foot.L",
+          "bounds": {
+            "min": [
+              0.0775,
+              0.0,
+              -0.058
+            ],
+            "max": [
+              0.1945,
+              0.128,
+              0.13
+            ]
+          }
+        },
+        "shoulder_hingeL": {
+          "node": "blue_shoulder_hinge_L",
+          "source": "GEO-Blue-shoulder_hinge.L",
+          "bounds": {
+            "min": [
+              0.1784472,
+              1.3789999,
+              -0.05
+            ],
+            "max": [
+              0.2735528,
+              1.479,
+              0.05
+            ]
+          }
+        },
+        "elbow_hingeL": {
+          "node": "blue_elbow_hinge_L",
+          "source": "GEO-Blue-elbow_hinge.L",
+          "bounds": {
+            "min": [
+              0.4852514,
+              1.28,
+              -0.0459999
+            ],
+            "max": [
+              0.5727486,
+              1.372,
+              0.0460001
+            ]
+          }
+        },
+        "wrist_hingeL": {
+          "node": "blue_wrist_hinge_L",
+          "source": "GEO-Blue-wrist_hinge.L",
+          "bounds": {
+            "min": [
+              0.7694683,
+              1.1900001,
+              -0.0299999
+            ],
+            "max": [
+              0.8265317,
+              1.25,
+              0.0300001
+            ]
+          }
+        },
+        "hip_hingeL": {
+          "node": "blue_hip_hinge_L",
+          "source": "GEO-Blue-hip_hinge.L",
+          "bounds": {
+            "min": [
+              0.061594,
+              0.846,
+              -0.053
+            ],
+            "max": [
+              0.162406,
+              0.952,
+              0.053
+            ]
+          }
+        },
+        "knee_hingeL": {
+          "node": "blue_knee_hinge_L",
+          "source": "GEO-Blue-knee_hinge.L",
+          "bounds": {
+            "min": [
+              0.0793982,
+              0.446,
+              -0.03
+            ],
+            "max": [
+              0.1726018,
+              0.544,
+              0.068
+            ]
+          }
+        },
+        "ankle_hingeL": {
+          "node": "blue_ankle_hinge_L",
+          "source": "GEO-Blue-ankle_hinge.L",
+          "bounds": {
+            "min": [
+              0.0932024,
+              0.057,
+              -0.045
+            ],
+            "max": [
+              0.1787976,
+              0.147,
+              0.045
+            ]
+          }
+        },
+        "clavicleR": {
+          "node": "blue_clavicle_R",
+          "source": "GEO-Blue-clavicle.R",
+          "bounds": {
+            "min": [
+              -0.2519809,
+              1.3831514,
+              -0.0525
+            ],
+            "max": [
+              -0.0280191,
+              1.4908487,
+              0.0525
+            ]
+          }
+        },
+        "upperArmR": {
+          "node": "blue_upper_arm_R",
+          "source": "GEO-Blue-upper_arm.R",
+          "bounds": {
+            "min": [
+              -0.5590286,
+              1.267224,
+              -0.0585001
+            ],
+            "max": [
+              -0.1959714,
+              1.4877762,
+              0.0585
+            ]
+          }
+        },
+        "forearmR": {
+          "node": "blue_forearm_R",
+          "source": "GEO-Blue-forearm.R",
+          "bounds": {
+            "min": [
+              -0.8287784,
+              1.1658257,
+              -0.0545001
+            ],
+            "max": [
+              -0.4982215,
+              1.3801743,
+              0.0544999
+            ]
+          }
+        },
+        "handR": {
+          "node": "blue_hand_R",
+          "source": "GEO-Blue-hand.R",
+          "bounds": {
+            "min": [
+              -0.9563202,
+              1.1347401,
+              -0.0230001
+            ],
+            "max": [
+              -0.7817641,
+              1.2733142,
+              0.0229999
+            ]
+          }
+        },
+        "thighR": {
+          "node": "blue_thigh_R",
+          "source": "GEO-Blue-thigh.R",
+          "bounds": {
+            "min": [
+              -0.1928996,
+              0.4656114,
+              -0.0680529
+            ],
+            "max": [
+              -0.0451004,
+              0.9283887,
+              0.0870529
+            ]
+          }
+        },
+        "shinR": {
+          "node": "blue_shin_R",
+          "source": "GEO-Blue-shin.R",
+          "bounds": {
+            "min": [
+              -0.1948578,
+              0.0857067,
+              -0.0590111
+            ],
+            "max": [
+              -0.0671422,
+              0.5112933,
+              0.0780111
+            ]
+          }
+        },
+        "footR": {
+          "node": "blue_foot_R",
+          "source": "GEO-Blue-foot.R",
+          "bounds": {
+            "min": [
+              -0.1945,
+              0.0,
+              -0.058
+            ],
+            "max": [
+              -0.0775,
+              0.128,
+              0.13
+            ]
+          }
+        },
+        "shoulder_hingeR": {
+          "node": "blue_shoulder_hinge_R",
+          "source": "GEO-Blue-shoulder_hinge.R",
+          "bounds": {
+            "min": [
+              -0.2735528,
+              1.3789999,
+              -0.05
+            ],
+            "max": [
+              -0.1784472,
+              1.479,
+              0.05
+            ]
+          }
+        },
+        "elbow_hingeR": {
+          "node": "blue_elbow_hinge_R",
+          "source": "GEO-Blue-elbow_hinge.R",
+          "bounds": {
+            "min": [
+              -0.5727486,
+              1.28,
+              -0.0460001
+            ],
+            "max": [
+              -0.4852514,
+              1.372,
+              0.0459999
+            ]
+          }
+        },
+        "wrist_hingeR": {
+          "node": "blue_wrist_hinge_R",
+          "source": "GEO-Blue-wrist_hinge.R",
+          "bounds": {
+            "min": [
+              -0.8265317,
+              1.1900001,
+              -0.0300001
+            ],
+            "max": [
+              -0.7694683,
+              1.25,
+              0.0299999
+            ]
+          }
+        },
+        "hip_hingeR": {
+          "node": "blue_hip_hinge_R",
+          "source": "GEO-Blue-hip_hinge.R",
+          "bounds": {
+            "min": [
+              -0.162406,
+              0.846,
+              -0.053
+            ],
+            "max": [
+              -0.061594,
+              0.952,
+              0.053
+            ]
+          }
+        },
+        "knee_hingeR": {
+          "node": "blue_knee_hinge_R",
+          "source": "GEO-Blue-knee_hinge.R",
+          "bounds": {
+            "min": [
+              -0.1726018,
+              0.446,
+              -0.03
+            ],
+            "max": [
+              -0.0793982,
+              0.544,
+              0.068
+            ]
+          }
+        },
+        "ankle_hingeR": {
+          "node": "blue_ankle_hinge_R",
+          "source": "GEO-Blue-ankle_hinge.R",
+          "bounds": {
+            "min": [
+              -0.1787975,
+              0.057,
+              -0.045
+            ],
+            "max": [
+              -0.0932024,
+              0.147,
+              0.045
+            ]
+          }
+        }
+      },
+      "height": 1.835,
+      "modelMeters": true,
+      "materialNames": [
+        "MAT-Blue joint shell",
+        "MAT-Blue matte shell",
+        "MAT-Blue identification plate"
+      ]
+    },
+    "red": {
+      "file": "assets/red.glb",
+      "sourceRig": "ARM-Red",
+      "rootNode": "Red_Rig",
+      "joints": {
+        "root": "root",
+        "pelvis": "pelvis",
+        "chest": "chest",
+        "neck": "neck",
+        "head": "head",
+        "clavicleL": "clavicleL",
+        "upperArmL": "upperArmL",
+        "forearmL": "forearmL",
+        "handL": "handL",
+        "thumb01L": "thumb01L",
+        "thumb02L": "thumb02L",
+        "index01L": "index01L",
+        "index02L": "index02L",
+        "index03L": "index03L",
+        "middle01L": "middle01L",
+        "middle02L": "middle02L",
+        "middle03L": "middle03L",
+        "ring01L": "ring01L",
+        "ring02L": "ring02L",
+        "ring03L": "ring03L",
+        "little01L": "little01L",
+        "little02L": "little02L",
+        "little03L": "little03L",
+        "clavicleR": "clavicleR",
+        "upperArmR": "upperArmR",
+        "forearmR": "forearmR",
+        "handR": "handR",
+        "thumb01R": "thumb01R",
+        "thumb02R": "thumb02R",
+        "index01R": "index01R",
+        "index02R": "index02R",
+        "index03R": "index03R",
+        "middle01R": "middle01R",
+        "middle02R": "middle02R",
+        "middle03R": "middle03R",
+        "ring01R": "ring01R",
+        "ring02R": "ring02R",
+        "ring03R": "ring03R",
+        "little01R": "little01R",
+        "little02R": "little02R",
+        "little03R": "little03R",
+        "thighL": "thighL",
+        "shinL": "shinL",
+        "footL": "footL",
+        "thighR": "thighR",
+        "shinR": "shinR",
+        "footR": "footR"
+      },
+      "sourceJointNames": {
+        "root": "root",
+        "pelvis": "pelvis",
+        "chest": "chest",
+        "neck": "neck",
+        "head": "head",
+        "clavicleL": "clavicle.L",
+        "upperArmL": "upper_arm.L",
+        "forearmL": "forearm.L",
+        "handL": "hand.L",
+        "thumb01L": "thumb.01.L",
+        "thumb02L": "thumb.02.L",
+        "index01L": "index.01.L",
+        "index02L": "index.02.L",
+        "index03L": "index.03.L",
+        "middle01L": "middle.01.L",
+        "middle02L": "middle.02.L",
+        "middle03L": "middle.03.L",
+        "ring01L": "ring.01.L",
+        "ring02L": "ring.02.L",
+        "ring03L": "ring.03.L",
+        "little01L": "little.01.L",
+        "little02L": "little.02.L",
+        "little03L": "little.03.L",
+        "clavicleR": "clavicle.R",
+        "upperArmR": "upper_arm.R",
+        "forearmR": "forearm.R",
+        "handR": "hand.R",
+        "thumb01R": "thumb.01.R",
+        "thumb02R": "thumb.02.R",
+        "index01R": "index.01.R",
+        "index02R": "index.02.R",
+        "index03R": "index.03.R",
+        "middle01R": "middle.01.R",
+        "middle02R": "middle.02.R",
+        "middle03R": "middle.03.R",
+        "ring01R": "ring.01.R",
+        "ring02R": "ring.02.R",
+        "ring03R": "ring.03.R",
+        "little01R": "little.01.R",
+        "little02R": "little.02.R",
+        "little03R": "little.03.R",
+        "thighL": "thigh.L",
+        "shinL": "shin.L",
+        "footL": "foot.L",
+        "thighR": "thigh.R",
+        "shinR": "shin.R",
+        "footR": "foot.R"
+      },
+      "rest": {
+        "root": {
+          "parent": null,
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end": [
+            0.0,
+            0.24,
+            0.0
+          ]
+        },
+        "pelvis": {
+          "parent": "root",
+          "position": [
+            0.0,
+            0.88,
+            0.0
+          ],
+          "end": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "chest": {
+          "parent": "pelvis",
+          "position": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "end": [
+            0.0,
+            1.47,
+            0.0
+          ]
+        },
+        "neck": {
+          "parent": "chest",
+          "position": [
+            0.0,
+            1.47,
+            0.0
+          ],
+          "end": [
+            0.0,
+            1.54,
+            0.0
+          ]
+        },
+        "head": {
+          "parent": "neck",
+          "position": [
+            0.0,
+            1.54,
+            0.0
+          ],
+          "end": [
+            0.0,
+            1.8,
+            0.0
+          ]
+        },
+        "clavicleL": {
+          "parent": "chest",
+          "position": [
+            0.054,
+            1.4450001,
+            0.0
+          ],
+          "end": [
+            0.226,
+            1.429,
+            0.0
+          ]
+        },
+        "upperArmL": {
+          "parent": "clavicleL",
+          "position": [
+            0.226,
+            1.429,
+            0.0
+          ],
+          "end": [
+            0.529,
+            1.326,
+            1e-07
+          ]
+        },
+        "forearmL": {
+          "parent": "upperArmL",
+          "position": [
+            0.529,
+            1.326,
+            1e-07
+          ],
+          "end": [
+            0.798,
+            1.22,
+            1e-07
+          ]
+        },
+        "handL": {
+          "parent": "forearmL",
+          "position": [
+            0.798,
+            1.22,
+            1e-07
+          ],
+          "end": [
+            0.925,
+            1.17,
+            1e-07
+          ]
+        },
+        "thumb01L": {
+          "parent": "handL",
+          "position": [
+            0.8396666,
+            1.2412107,
+            0.0050001
+          ],
+          "end": [
+            0.8677382,
+            1.2583498,
+            0.0076905
+          ]
+        },
+        "thumb02L": {
+          "parent": "thumb01L",
+          "position": [
+            0.8677382,
+            1.2583498,
+            0.0076905
+          ],
+          "end": [
+            0.8928766,
+            1.2644521,
+            0.0103023
+          ]
+        },
+        "index01L": {
+          "parent": "handL",
+          "position": [
+            0.8798899,
+            1.2205385,
+            0.0020001
+          ],
+          "end": [
+            0.9121626,
+            1.2098393,
+            0.0020001
+          ]
+        },
+        "index02L": {
+          "parent": "index01L",
+          "position": [
+            0.9121626,
+            1.2098393,
+            0.0020001
+          ],
+          "end": [
+            0.9339452,
+            1.2024585,
+            0.0017934
+          ]
+        },
+        "index03L": {
+          "parent": "index02L",
+          "position": [
+            0.9339452,
+            1.2024585,
+            0.0017934
+          ],
+          "end": [
+            0.9500068,
+            1.1968979,
+            0.0014707
+          ]
+        },
+        "middle01L": {
+          "parent": "handL",
+          "position": [
+            0.8762852,
+            1.2004635,
+            0.0030001
+          ],
+          "end": [
+            0.9099128,
+            1.1876111,
+            0.0030001
+          ]
+        },
+        "middle02L": {
+          "parent": "middle01L",
+          "position": [
+            0.9099128,
+            1.1876111,
+            0.0030001
+          ],
+          "end": [
+            0.9341873,
+            1.1783001,
+            0.0027662
+          ]
+        },
+        "middle03L": {
+          "parent": "middle02L",
+          "position": [
+            0.9341873,
+            1.1783001,
+            0.0027662
+          ],
+          "end": [
+            0.9528487,
+            1.1711164,
+            0.0023862
+          ]
+        },
+        "ring01L": {
+          "parent": "handL",
+          "position": [
+            0.8658007,
+            1.1820223,
+            0.0010001
+          ],
+          "end": [
+            0.8961563,
+            1.1690787,
+            0.0010001
+          ]
+        },
+        "ring02L": {
+          "parent": "ring01L",
+          "position": [
+            0.8961563,
+            1.1690787,
+            0.0010001
+          ],
+          "end": [
+            0.9182637,
+            1.1597396,
+            0.0007842
+          ]
+        },
+        "ring03L": {
+          "parent": "ring02L",
+          "position": [
+            0.9182637,
+            1.1597396,
+            0.0007842
+          ],
+          "end": [
+            0.9348654,
+            1.1527921,
+            0.0004424
+          ]
+        },
+        "little01L": {
+          "parent": "handL",
+          "position": [
+            0.8510302,
+            1.1663433,
+            -0.0009999
+          ],
+          "end": [
+            0.8752372,
+            1.1543841,
+            -0.0009999
+          ]
+        },
+        "little02L": {
+          "parent": "little01L",
+          "position": [
+            0.8752372,
+            1.1543841,
+            -0.0009999
+          ],
+          "end": [
+            0.8923545,
+            1.1461397,
+            -0.0011704
+          ]
+        },
+        "little03L": {
+          "parent": "little02L",
+          "position": [
+            0.8923545,
+            1.1461397,
+            -0.0011704
+          ],
+          "end": [
+            0.9059309,
+            1.1397679,
+            -0.0014548
+          ]
+        },
+        "clavicleR": {
+          "parent": "chest",
+          "position": [
+            -0.054,
+            1.4450001,
+            -0.0
+          ],
+          "end": [
+            -0.226,
+            1.429,
+            -0.0
+          ]
+        },
+        "upperArmR": {
+          "parent": "clavicleR",
+          "position": [
+            -0.226,
+            1.429,
+            -0.0
+          ],
+          "end": [
+            -0.529,
+            1.326,
+            -1e-07
+          ]
+        },
+        "forearmR": {
+          "parent": "upperArmR",
+          "position": [
+            -0.529,
+            1.326,
+            -1e-07
+          ],
+          "end": [
+            -0.798,
+            1.22,
+            -1e-07
+          ]
+        },
+        "handR": {
+          "parent": "forearmR",
+          "position": [
+            -0.798,
+            1.22,
+            -1e-07
+          ],
+          "end": [
+            -0.925,
+            1.17,
+            -1e-07
+          ]
+        },
+        "thumb01R": {
+          "parent": "handR",
+          "position": [
+            -0.8396666,
+            1.2412107,
+            0.0049999
+          ],
+          "end": [
+            -0.8677382,
+            1.2583498,
+            0.0076902
+          ]
+        },
+        "thumb02R": {
+          "parent": "thumb01R",
+          "position": [
+            -0.8677382,
+            1.2583498,
+            0.0076902
+          ],
+          "end": [
+            -0.8928766,
+            1.2644521,
+            0.010302
+          ]
+        },
+        "index01R": {
+          "parent": "handR",
+          "position": [
+            -0.8798899,
+            1.2205385,
+            0.0019999
+          ],
+          "end": [
+            -0.9121626,
+            1.2098393,
+            0.0019999
+          ]
+        },
+        "index02R": {
+          "parent": "index01R",
+          "position": [
+            -0.9121626,
+            1.2098393,
+            0.0019999
+          ],
+          "end": [
+            -0.9339452,
+            1.2024585,
+            0.0017931
+          ]
+        },
+        "index03R": {
+          "parent": "index02R",
+          "position": [
+            -0.9339452,
+            1.2024585,
+            0.0017931
+          ],
+          "end": [
+            -0.9500068,
+            1.1968979,
+            0.0014704
+          ]
+        },
+        "middle01R": {
+          "parent": "handR",
+          "position": [
+            -0.8762852,
+            1.2004635,
+            0.0029999
+          ],
+          "end": [
+            -0.9099128,
+            1.1876111,
+            0.0029999
+          ]
+        },
+        "middle02R": {
+          "parent": "middle01R",
+          "position": [
+            -0.9099128,
+            1.1876111,
+            0.0029999
+          ],
+          "end": [
+            -0.9341873,
+            1.1783001,
+            0.0027659
+          ]
+        },
+        "middle03R": {
+          "parent": "middle02R",
+          "position": [
+            -0.9341873,
+            1.1783001,
+            0.0027659
+          ],
+          "end": [
+            -0.9528487,
+            1.1711164,
+            0.002386
+          ]
+        },
+        "ring01R": {
+          "parent": "handR",
+          "position": [
+            -0.8658007,
+            1.1820223,
+            0.0009999
+          ],
+          "end": [
+            -0.8961563,
+            1.1690787,
+            0.0009999
+          ]
+        },
+        "ring02R": {
+          "parent": "ring01R",
+          "position": [
+            -0.8961563,
+            1.1690787,
+            0.0009999
+          ],
+          "end": [
+            -0.9182637,
+            1.1597396,
+            0.0007839
+          ]
+        },
+        "ring03R": {
+          "parent": "ring02R",
+          "position": [
+            -0.9182637,
+            1.1597396,
+            0.0007839
+          ],
+          "end": [
+            -0.9348654,
+            1.1527921,
+            0.0004421
+          ]
+        },
+        "little01R": {
+          "parent": "handR",
+          "position": [
+            -0.8510302,
+            1.1663433,
+            -0.0010001
+          ],
+          "end": [
+            -0.8752372,
+            1.1543841,
+            -0.0010001
+          ]
+        },
+        "little02R": {
+          "parent": "little01R",
+          "position": [
+            -0.8752372,
+            1.1543841,
+            -0.0010001
+          ],
+          "end": [
+            -0.8923545,
+            1.1461397,
+            -0.0011707
+          ]
+        },
+        "little03R": {
+          "parent": "little02R",
+          "position": [
+            -0.8923545,
+            1.1461397,
+            -0.0011707
+          ],
+          "end": [
+            -0.9059309,
+            1.1397679,
+            -0.001455
+          ]
+        },
+        "thighL": {
+          "parent": "pelvis",
+          "position": [
+            0.112,
+            0.899,
+            0.0
+          ],
+          "end": [
+            0.126,
+            0.4950001,
+            0.019
+          ]
+        },
+        "shinL": {
+          "parent": "thighL",
+          "position": [
+            0.126,
+            0.4950001,
+            0.019
+          ],
+          "end": [
+            0.136,
+            0.102,
+            0.0
+          ]
+        },
+        "footL": {
+          "parent": "shinL",
+          "position": [
+            0.136,
+            0.102,
+            0.0
+          ],
+          "end": [
+            0.136,
+            0.052,
+            0.128
+          ]
+        },
+        "thighR": {
+          "parent": "pelvis",
+          "position": [
+            -0.112,
+            0.899,
+            -0.0
+          ],
+          "end": [
+            -0.126,
+            0.4950001,
+            0.019
+          ]
+        },
+        "shinR": {
+          "parent": "thighR",
+          "position": [
+            -0.126,
+            0.4950001,
+            0.019
+          ],
+          "end": [
+            -0.136,
+            0.1020001,
+            -0.0
+          ]
+        },
+        "footR": {
+          "parent": "shinR",
+          "position": [
+            -0.136,
+            0.1020001,
+            -0.0
+          ],
+          "end": [
+            -0.136,
+            0.0520001,
+            0.128
+          ]
+        }
+      },
+      "surfaces": {
+        "chest": {
+          "node": "red_chest",
+          "source": "GEO-Red-chest",
+          "bounds": {
+            "min": [
+              -0.198,
+              0.994,
+              -0.109
+            ],
+            "max": [
+              0.198,
+              1.4760001,
+              0.109
+            ]
+          }
+        },
+        "pelvis": {
+          "node": "red_pelvis",
+          "source": "GEO-Red-pelvis",
+          "bounds": {
+            "min": [
+              -0.136,
+              0.8595,
+              -0.092
+            ],
+            "max": [
+              0.136,
+              1.0105,
+              0.092
+            ]
+          }
+        },
+        "neck": {
+          "node": "red_neck",
+          "source": "GEO-Red-neck",
+          "bounds": {
+            "min": [
+              -0.0475,
+              1.4495,
+              -0.0445
+            ],
+            "max": [
+              0.0475,
+              1.5605,
+              0.0445
+            ]
+          }
+        },
+        "chest_badge": {
+          "node": "red_chest_badge",
+          "source": "GEO-Red-chest_badge",
+          "bounds": {
+            "min": [
+              -0.081,
+              1.2590001,
+              0.1085
+            ],
+            "max": [
+              0.081,
+              1.313,
+              0.1155
+            ]
+          }
+        },
+        "head": {
+          "node": "red_head",
+          "source": "GEO-Red-head",
+          "bounds": {
+            "min": [
+              -0.1509999,
+              1.527,
+              -0.1459999
+            ],
+            "max": [
+              0.1509999,
+              1.835,
+              0.146
+            ]
+          }
+        },
+        "visor": {
+          "node": "red_visor",
+          "source": "GEO-Red-visor",
+          "bounds": {
+            "min": [
+              -0.087,
+              1.6545,
+              0.117775
+            ],
+            "max": [
+              0.087,
+              1.7115,
+              0.1479877
+            ]
+          }
+        },
+        "clavicleL": {
+          "node": "red_clavicle_L",
+          "source": "GEO-Red-clavicle.L",
+          "bounds": {
+            "min": [
+              0.0280191,
+              1.3831514,
+              -0.0525
+            ],
+            "max": [
+              0.2519809,
+              1.4908487,
+              0.0525
+            ]
+          }
+        },
+        "upperArmL": {
+          "node": "red_upper_arm_L",
+          "source": "GEO-Red-upper_arm.L",
+          "bounds": {
+            "min": [
+              0.1959714,
+              1.267224,
+              -0.0585
+            ],
+            "max": [
+              0.5590286,
+              1.4877762,
+              0.0585001
+            ]
+          }
+        },
+        "forearmL": {
+          "node": "red_forearm_L",
+          "source": "GEO-Red-forearm.L",
+          "bounds": {
+            "min": [
+              0.4982215,
+              1.1658257,
+              -0.0544999
+            ],
+            "max": [
+              0.8287783,
+              1.3801743,
+              0.0545001
+            ]
+          }
+        },
+        "handL": {
+          "node": "red_hand_L",
+          "source": "GEO-Red-hand.L",
+          "bounds": {
+            "min": [
+              0.7817641,
+              1.1347401,
+              -0.0229999
+            ],
+            "max": [
+              0.9563202,
+              1.2733142,
+              0.0230001
+            ]
+          }
+        },
+        "thighL": {
+          "node": "red_thigh_L",
+          "source": "GEO-Red-thigh.L",
+          "bounds": {
+            "min": [
+              0.0451004,
+              0.4656114,
+              -0.0680529
+            ],
+            "max": [
+              0.1928996,
+              0.9283887,
+              0.0870529
+            ]
+          }
+        },
+        "shinL": {
+          "node": "red_shin_L",
+          "source": "GEO-Red-shin.L",
+          "bounds": {
+            "min": [
+              0.0671422,
+              0.0857067,
+              -0.0590111
+            ],
+            "max": [
+              0.1948578,
+              0.5112933,
+              0.0780111
+            ]
+          }
+        },
+        "footL": {
+          "node": "red_foot_L",
+          "source": "GEO-Red-foot.L",
+          "bounds": {
+            "min": [
+              0.0775,
+              0.0,
+              -0.058
+            ],
+            "max": [
+              0.1945,
+              0.128,
+              0.13
+            ]
+          }
+        },
+        "shoulder_hingeL": {
+          "node": "red_shoulder_hinge_L",
+          "source": "GEO-Red-shoulder_hinge.L",
+          "bounds": {
+            "min": [
+              0.1784472,
+              1.3789999,
+              -0.05
+            ],
+            "max": [
+              0.2735528,
+              1.479,
+              0.05
+            ]
+          }
+        },
+        "elbow_hingeL": {
+          "node": "red_elbow_hinge_L",
+          "source": "GEO-Red-elbow_hinge.L",
+          "bounds": {
+            "min": [
+              0.4852514,
+              1.28,
+              -0.0459999
+            ],
+            "max": [
+              0.5727486,
+              1.372,
+              0.0460001
+            ]
+          }
+        },
+        "wrist_hingeL": {
+          "node": "red_wrist_hinge_L",
+          "source": "GEO-Red-wrist_hinge.L",
+          "bounds": {
+            "min": [
+              0.7694683,
+              1.1900001,
+              -0.0299999
+            ],
+            "max": [
+              0.8265317,
+              1.25,
+              0.0300001
+            ]
+          }
+        },
+        "hip_hingeL": {
+          "node": "red_hip_hinge_L",
+          "source": "GEO-Red-hip_hinge.L",
+          "bounds": {
+            "min": [
+              0.061594,
+              0.846,
+              -0.053
+            ],
+            "max": [
+              0.162406,
+              0.952,
+              0.053
+            ]
+          }
+        },
+        "knee_hingeL": {
+          "node": "red_knee_hinge_L",
+          "source": "GEO-Red-knee_hinge.L",
+          "bounds": {
+            "min": [
+              0.0793982,
+              0.446,
+              -0.03
+            ],
+            "max": [
+              0.1726018,
+              0.544,
+              0.068
+            ]
+          }
+        },
+        "ankle_hingeL": {
+          "node": "red_ankle_hinge_L",
+          "source": "GEO-Red-ankle_hinge.L",
+          "bounds": {
+            "min": [
+              0.0932024,
+              0.057,
+              -0.045
+            ],
+            "max": [
+              0.1787976,
+              0.147,
+              0.045
+            ]
+          }
+        },
+        "clavicleR": {
+          "node": "red_clavicle_R",
+          "source": "GEO-Red-clavicle.R",
+          "bounds": {
+            "min": [
+              -0.2519809,
+              1.3831514,
+              -0.0525
+            ],
+            "max": [
+              -0.0280191,
+              1.4908487,
+              0.0525
+            ]
+          }
+        },
+        "upperArmR": {
+          "node": "red_upper_arm_R",
+          "source": "GEO-Red-upper_arm.R",
+          "bounds": {
+            "min": [
+              -0.5590286,
+              1.267224,
+              -0.0585001
+            ],
+            "max": [
+              -0.1959714,
+              1.4877762,
+              0.0585
+            ]
+          }
+        },
+        "forearmR": {
+          "node": "red_forearm_R",
+          "source": "GEO-Red-forearm.R",
+          "bounds": {
+            "min": [
+              -0.8287784,
+              1.1658257,
+              -0.0545001
+            ],
+            "max": [
+              -0.4982215,
+              1.3801743,
+              0.0544999
+            ]
+          }
+        },
+        "handR": {
+          "node": "red_hand_R",
+          "source": "GEO-Red-hand.R",
+          "bounds": {
+            "min": [
+              -0.9563202,
+              1.1347401,
+              -0.0230001
+            ],
+            "max": [
+              -0.7817641,
+              1.2733142,
+              0.0229999
+            ]
+          }
+        },
+        "thighR": {
+          "node": "red_thigh_R",
+          "source": "GEO-Red-thigh.R",
+          "bounds": {
+            "min": [
+              -0.1928996,
+              0.4656114,
+              -0.0680529
+            ],
+            "max": [
+              -0.0451004,
+              0.9283887,
+              0.0870529
+            ]
+          }
+        },
+        "shinR": {
+          "node": "red_shin_R",
+          "source": "GEO-Red-shin.R",
+          "bounds": {
+            "min": [
+              -0.1948578,
+              0.0857067,
+              -0.0590111
+            ],
+            "max": [
+              -0.0671422,
+              0.5112933,
+              0.0780111
+            ]
+          }
+        },
+        "footR": {
+          "node": "red_foot_R",
+          "source": "GEO-Red-foot.R",
+          "bounds": {
+            "min": [
+              -0.1945,
+              0.0,
+              -0.058
+            ],
+            "max": [
+              -0.0775,
+              0.128,
+              0.13
+            ]
+          }
+        },
+        "shoulder_hingeR": {
+          "node": "red_shoulder_hinge_R",
+          "source": "GEO-Red-shoulder_hinge.R",
+          "bounds": {
+            "min": [
+              -0.2735528,
+              1.3789999,
+              -0.05
+            ],
+            "max": [
+              -0.1784472,
+              1.479,
+              0.05
+            ]
+          }
+        },
+        "elbow_hingeR": {
+          "node": "red_elbow_hinge_R",
+          "source": "GEO-Red-elbow_hinge.R",
+          "bounds": {
+            "min": [
+              -0.5727486,
+              1.28,
+              -0.0460001
+            ],
+            "max": [
+              -0.4852514,
+              1.372,
+              0.0459999
+            ]
+          }
+        },
+        "wrist_hingeR": {
+          "node": "red_wrist_hinge_R",
+          "source": "GEO-Red-wrist_hinge.R",
+          "bounds": {
+            "min": [
+              -0.8265317,
+              1.1900001,
+              -0.0300001
+            ],
+            "max": [
+              -0.7694683,
+              1.25,
+              0.0299999
+            ]
+          }
+        },
+        "hip_hingeR": {
+          "node": "red_hip_hinge_R",
+          "source": "GEO-Red-hip_hinge.R",
+          "bounds": {
+            "min": [
+              -0.162406,
+              0.846,
+              -0.053
+            ],
+            "max": [
+              -0.061594,
+              0.952,
+              0.053
+            ]
+          }
+        },
+        "knee_hingeR": {
+          "node": "red_knee_hinge_R",
+          "source": "GEO-Red-knee_hinge.R",
+          "bounds": {
+            "min": [
+              -0.1726018,
+              0.446,
+              -0.03
+            ],
+            "max": [
+              -0.0793982,
+              0.544,
+              0.068
+            ]
+          }
+        },
+        "ankle_hingeR": {
+          "node": "red_ankle_hinge_R",
+          "source": "GEO-Red-ankle_hinge.R",
+          "bounds": {
+            "min": [
+              -0.1787975,
+              0.057,
+              -0.045
+            ],
+            "max": [
+              -0.0932024,
+              0.147,
+              0.045
+            ]
+          }
+        }
+      },
+      "height": 1.835,
+      "modelMeters": true,
+      "materialNames": [
+        "MAT-Red joint shell",
+        "MAT-Red matte shell",
+        "MAT-Red identification plate"
+      ]
+    }
+  }
+}

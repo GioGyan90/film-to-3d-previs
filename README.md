@@ -1,2 +1,52 @@
-# 3D-animation-with-Ai
-3D animation with Ai
+# 3D Animation Studio
+
+3D Animation Studio 是一个本地运行的双人白模预演工具。它用已绑定的红蓝角色、基础几何场景和多机位时间轴，帮助你把参考片段拆成可编辑的站位、姿态、运镜和切镜。工作台用 Three.js 渲染，浏览器直接读取你选择的本地视频。
+
+## 安装和运行
+
+安装 Node.js 22 或更新版本，然后克隆仓库并启动工作台。
+
+~~~sh
+git clone https://github.com/GioGyan90/3D-animation-with-Ai.git
+cd 3D-animation-with-Ai
+npm ci
+npm run build
+npm start
+~~~
+
+在 Chrome 或 Edge 打开 [本地工作台](http://127.0.0.1:4173/)。也可以直接打开构建好的 `dist/index.html`，角色资源已嵌入页面。Windows PowerShell 如果拦截 `npm.ps1`，可把命令中的 `npm` 写成 `npm.cmd`。
+
+打开后可播放默认站位演示。点「打开项目」并选择 [双人排演样片](examples/staging-demo.studio.json)，可查看一个 4 秒的示意与回应，包含承重变化、定势和两次切镜。 [样片 MP4](examples/staging-demo.mp4)
+
+## 工作台操作
+
+1. **对齐原片。** 新建或打开工程，点击「打开视频」，核对原片帧率和起始帧。需要继承片长时点击「使用原片长度」。时间轴支持逐帧、拖动和播放。
+2. **先摆人物和机位。** 先定地面、支撑脚、两人站距和朝向。用人物面板设置骨盆、胸廓和四肢的关键姿态。用机位面板调整镜头位置、目标和视角，再写入机位关键帧和切点。正面、侧面、俯视和自由视角都观察同一场景。
+3. **细化关节和手型。** 用「肘膝对齐点」核对弯曲平面，用「面向标识」区分肢段正反、掌背与拇指侧。握拳、拇指内收和前臂绕轴可分别调节。需要保持脚位时锁定支撑脚；动作停住时可选「保持到下一个关键帧」。
+4. **对照与检查。** 成片模式可开「原片叠显」，在同一裁切范围看轮廓和站位。「空间向量」显示骨段、掌面、身体和脚尖的方向。在「检查」面板标记接触、留空间距及手臂归位，做全段扫描，并在关键时刻检查变形网格。扫描结果用于定位问题，接点和遮挡还要结合侧视、俯视及正常速度复核。
+5. **保存和导出。** 「保存项目」生成可编辑的 `.studio.json`。工程记录参考片名与对帧信息，重开时可重新选择原片。「导出预演」按成片机位录制，格式随浏览器支持情况而定。需要固定帧数的 MP4 时使用命令行渲染。
+
+## 用智能体调用
+
+支持终端的智能体可以直接使用仓库里的命令。命令输出为 JSON，可以读回智能体继续判断。工作台和 CLI 共用工程格式、关节绑定和几何检查逻辑。
+
+~~~sh
+npm run --silent studio -- schema
+npm run --silent studio -- validate examples/staging-demo.studio.json
+npm run --silent studio -- inspect examples/staging-demo.studio.json --frame 38
+npm run --silent studio -- scan examples/staging-demo.studio.json --step 0.25
+~~~
+
+智能体可用 `src/timeline.js` 写入姿态、机位和切点，再生成可在工作台打开的工程。命令行 MP4 导出需要 FFmpeg 和可由 Playwright 启动的 Chromium 浏览器。 [智能体调用指南和完整示例](docs/agent-usage.md)
+
+## 适用范围
+
+原片的动作意图、关节遮挡和空间深度由操作者或智能体分析后给出。工具提供角色绑定、关键帧编辑、机位和几何核对，适合快速排演及比较。工程坐标以米为单位，帧号从 1 开始。
+
+红蓝角色基于 Kenney Blocky Characters 改制。包内附有角色素材许可及依赖归属。 [第三方声明](THIRD_PARTY_NOTICES.md)
+
+## 项目结构
+
+- `src/` 包含工作台界面、动画时间轴和几何检查。
+- `scripts/` 提供智能体调用的 CLI 和逐帧 MP4 渲染。
+- `examples/` 包含一个原创样片及对应的可编辑工程。

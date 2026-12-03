@@ -1,4 +1,4 @@
-# 3D Animation Studio 智能体协作
+# Film-to-3D Previs 智能体协作
 
 先阅读 [智能体调用指南](docs/agent-usage.md)，通过 `npm ci` 安装依赖。`npm run --silent studio -- schema` 可读取当前角色、关节和单位。
 

@@ -1,14 +1,16 @@
-# 3D Animation Studio
+# Film-to-3D Previs｜参考影片三维预演
 
-3D Animation Studio 是一个本地运行的双人白模预演工具。它用已绑定的红蓝角色、基础几何场景和多机位时间轴，帮助你把参考片段拆成可编辑的站位、姿态、运镜和切镜。工作台用 Three.js 渲染，浏览器直接读取你选择的本地视频。
+Film-to-3D Previs 用于把参考影片片段重建为可编辑的三维预演。先从原片拆解人物站位、动作起止、接触关系和镜头调度，再用红蓝白模在同一场景中排演。可在成片机位核对构图和节奏，也可切到侧视或俯视检查支撑脚、关节方向和人物间距。完成后可保存工程，并导出 MP4 预演。工作台在本地浏览器运行，用 Three.js 渲染，参考视频直接从本机读取。
+
+Agent-assisted 3D previs for reconstructing character staging, motion, and camera work from reference footage.
 
 ## 安装和运行
 
 安装 Node.js 22 或更新版本，然后克隆仓库并启动工作台。
 
 ~~~sh
-git clone https://github.com/GioGyan90/3D-animation-with-Ai.git
-cd 3D-animation-with-Ai
+git clone https://github.com/GioGyan90/film-to-3d-previs.git
+cd film-to-3d-previs
 npm ci
 npm run build
 npm start

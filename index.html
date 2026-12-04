@@ -4,33 +4,41 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#181b21">
-  <title>Film-to-3D Previs｜参考影片三维预演</title>
+  <title>3D Animation Studio</title>
   <!-- STUDIO_STYLE -->
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><div class="brand-mark" aria-hidden="true"><i></i><i></i></div><div><h1>Film-to-3D Previs</h1><p id="project-name">双人白模样例</p></div></div>
+    <div class="brand"><div class="brand-mark" aria-hidden="true"><i></i><i></i></div><div><h1>3D Animation Studio</h1><p id="project-name">双人白模样例</p></div></div>
     <div class="top-actions">
       <button id="new-project" title="创建空白项目">新建</button>
       <button id="load-project">打开项目</button>
       <button id="save-project">保存项目</button>
+      <button id="export-blender" title="导出角色、场景和动画到 Blender" disabled>导出 Blender</button>
+      <button id="model-advice">模型助手</button>
+      <button id="pose-alignment" title="在原图上确认关节与手部点位，再预览白模对齐" disabled>对姿标定</button>
       <button id="record" class="primary">导出预演</button>
       <input id="project-file" type="file" accept=".json,application/json" hidden>
     </div>
   </header>
 
   <main class="workspace">
-    <section class="pane reference-panel" aria-label="原片参考">
-      <header class="pane-header"><h2>原片</h2><button id="import-video" class="small">打开视频</button><input id="video-file" type="file" accept="video/*,.mp4,.mov,.webm" hidden></header>
+    <section id="reference-panel" class="pane reference-panel" aria-label="原片参考">
+      <header class="pane-header"><h2 id="reference-heading">原片</h2><button id="import-video" class="small">打开视频</button><input id="video-file" type="file" accept="video/*,.mp4,.mov,.webm" hidden></header>
       <div id="reference-stage" class="reference-stage">
         <video id="reference-video" playsinline muted preload="auto" hidden></video>
         <canvas id="reference-vectors" class="pose-vector-layer" aria-hidden="true" hidden></canvas>
+        <div id="reference-evidence-points" class="reference-evidence-points" aria-hidden="true" hidden></div>
         <div id="reference-vector-label" class="pose-vector-legend" hidden></div>
         <button id="reference-placeholder" class="reference-placeholder" type="button">
           <span class="film-icon" aria-hidden="true">▷</span>
           <strong>导入参考片段</strong>
           <span>选择视频，或拖到这里</span>
         </button>
+        <figure id="form-reference" class="form-reference" hidden>
+          <div class="form-reference-image"><img id="form-reference-image" alt=""><p id="form-reference-unavailable" hidden>此例暂无可核对的参考图</p></div>
+          <figcaption><strong id="form-reference-title"></strong><a id="form-reference-link" target="_blank" rel="noopener"></a><span id="form-reference-mirror" hidden>已镜像作反侧对照</span></figcaption>
+        </figure>
       </div>
       <div class="source-settings">
         <div id="reference-name" class="reference-name">尚未打开原片</div>
@@ -44,12 +52,13 @@
       <header class="pane-header viewport-header">
         <h2>三维场景</h2>
         <div id="view-buttons" class="view-buttons" aria-label="观察机位">
-          <button data-view="shot">成片</button><button data-view="front">正面</button><button data-view="side">侧视</button><button data-view="top">俯视</button><button data-view="orbit" class="active">自由</button>
+          <button data-view="shot">成片</button><button data-view="reference" hidden>参考角度</button><button data-view="front">正面</button><button data-view="side">侧视</button><button data-view="top">俯视</button><button data-view="orbit" class="active">自由</button>
         </div>
       </header>
       <div id="viewport" class="viewport">
         <div id="view-loading" class="view-loading">正在加载红蓝角色</div>
         <canvas id="reference-overlay" class="reference-overlay" aria-hidden="true" hidden></canvas>
+        <div id="arm-height-guides" class="reference-evidence-points" aria-hidden="true" hidden></div>
         <canvas id="pose-vectors" class="pose-vector-layer" aria-hidden="true" hidden></canvas>
         <div id="pose-vector-legend" class="pose-vector-legend" aria-label="空间向量图例" hidden>
           <span class="vector-torso">躯干</span><span class="vector-left">左肢</span><span class="vector-right">右肢</span>
@@ -71,12 +80,12 @@
         <div class="reference-overlay-tools">
           <button id="toggle-reference-overlay" class="subtle" type="button" aria-pressed="false" title="先打开原片视频" disabled>原片叠显</button>
           <input id="reference-overlay-opacity" type="range" min="0" max="100" step="1" value="50" aria-label="原片叠显不透明度" hidden disabled>
-        </div><button id="toggle-joint-guides" class="subtle" type="button" aria-pressed="false" title="显示可选的肘膝对齐点">肘膝对齐点</button><button id="toggle-surface-guide" class="subtle" type="button" aria-pressed="false" aria-controls="surface-legend" title="用标记区分掌背和肢体各面" disabled>面向标识</button><button id="toggle-pose-vectors" class="subtle" type="button" aria-pressed="false" aria-controls="pose-vector-legend" title="显示沿真实骨段和末端朝向的箭头" disabled>空间向量</button><button id="grid" class="subtle active" aria-pressed="true">地面网格</button><button id="reset-view" class="subtle">重置视角</button></footer>
+        </div><button id="toggle-pose-edit" class="subtle" type="button" aria-pressed="false" title="点选胸、腰、臀，拖动站位或四肢控制点">拖动模型</button><button id="toggle-joint-guides" class="subtle" type="button" aria-pressed="false" title="显示可选的肘膝对齐点">肘膝对齐点</button><button id="toggle-surface-guide" class="subtle" type="button" aria-pressed="false" aria-controls="surface-legend" title="用标记区分掌背和肢体各面" disabled>面向标识</button><button id="toggle-pose-vectors" class="subtle" type="button" aria-pressed="false" aria-controls="pose-vector-legend" title="显示沿真实骨段和末端朝向的箭头" disabled>空间向量</button><button id="grid" class="subtle active" aria-pressed="true">地面网格</button><button id="reset-view" class="subtle">重置视角</button></footer>
     </section>
 
     <aside class="pane editor-panel" aria-label="编辑器">
       <div id="editor-tabs" class="editor-tabs" role="tablist">
-        <button data-tab="actor" class="active" role="tab" aria-selected="true">人物</button><button data-tab="camera" role="tab" aria-selected="false">机位</button><button data-tab="stage" role="tab" aria-selected="false">场景</button><button data-tab="checks" role="tab" aria-selected="false">检查</button>
+        <button data-tab="actor" class="active" role="tab" aria-selected="true">人物</button><button data-tab="forms" role="tab" aria-selected="false">体态库</button><button data-tab="camera" role="tab" aria-selected="false">机位</button><button data-tab="stage" role="tab" aria-selected="false">场景</button><button data-tab="checks" role="tab" aria-selected="false">检查</button>
       </div>
       <div id="inspector" class="inspector"></div>
     </aside>
@@ -93,12 +102,13 @@
       <div class="frame-controls"><label>当前帧 <input id="frame" type="number" value="1" min="1" step="1"></label><label>总帧 <input id="length" type="number" min="2" max="2880" value="72" step="1"></label><button id="undo" aria-label="撤销" title="撤销（Ctrl+Z）">↶</button><button id="redo" aria-label="重做" title="重做（Ctrl+Shift+Z）">↷</button></div>
     </header>
     <div class="tracks">
-      <div class="track-labels" aria-hidden="true"><div>帧号</div><div><i class="legend-dot cyan"></i>成片机位</div><div><i class="legend-dot blue"></i>蓝方</div><div><i class="legend-dot red"></i>红方</div><div><i class="legend-dot amber"></i>交接</div></div>
+      <div id="track-labels" class="track-labels" aria-hidden="true"><div>帧号</div><div><i class="legend-dot cyan"></i>成片机位</div><div><i class="legend-dot blue"></i>蓝方</div><div><i class="legend-dot red"></i>红方</div><div><i class="legend-dot amber"></i>交接</div></div>
       <div id="tracks-body" class="tracks-body" aria-label="关键帧与切点">
         <div id="ruler" class="ruler"></div>
         <div id="camera-track" class="track camera-track"></div>
         <div id="blue-track" class="track"></div>
         <div id="red-track" class="track"></div>
+        <div id="cast-tracks"></div>
         <div id="event-track" class="track"></div>
         <div id="playhead" class="playhead"><i></i></div>
         <input id="scrub" class="visually-hidden" type="range" min="1" max="72" value="1" aria-label="拖动动画时间轴">
@@ -113,6 +123,27 @@
       <label>项目名<input id="new-name" type="text" value="未命名项目" maxlength="80"></label>
       <label>总帧<input id="new-length" type="number" min="2" max="2880" value="72"></label>
       <menu><button value="cancel">取消</button><button id="create-project" class="primary" value="create">创建项目</button></menu>
+    </form>
+  </dialog>
+  <dialog id="model-dialog" class="model-dialog" aria-labelledby="model-title">
+    <form id="model-form">
+      <h2 id="model-title">模型助手</h2>
+      <p class="muted" id="model-service-note" hidden>通过 npm start 打开本地工作台后可连接模型。</p>
+      <div class="model-fields">
+        <label>连接方式<select id="model-provider"><option value="local">本地 Gemma 4</option><option value="remote">兼容 API</option></select></label>
+        <label>模型名<input id="model-name" type="text" autocomplete="off" required maxlength="160"></label>
+        <label class="model-wide">API 地址<input id="model-url" type="url" autocomplete="off" required maxlength="320"></label>
+        <label id="model-key-row" class="model-wide" hidden>API 密钥<input id="model-key" type="password" autocomplete="off" maxlength="4096"></label>
+      </div>
+      <label>请模型分析或建议<textarea id="model-prompt" rows="3" maxlength="4000" required placeholder="例如：当前姿态里哪些关节和支撑关系需要再检查？"></textarea></label>
+      <div class="model-options">
+        <label><input id="model-context" type="checkbox" checked>附上当前选中角色的姿态数据</label>
+        <label><input id="model-image" type="checkbox">附上当前原片画面</label>
+      </div>
+      <p id="model-caption" class="muted"></p>
+      <p id="model-status" role="status" aria-live="polite"></p>
+      <div id="model-output" class="model-output" tabindex="0" aria-label="模型回复" hidden></div>
+      <menu><button id="model-close" type="button">关闭</button><button id="model-send" class="primary" type="submit">发送</button></menu>
     </form>
   </dialog>
   <!-- STUDIO_SCRIPT -->

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 
 const JOINT_DATA = [
   ['pelvis', '骨盆', '躯干', [-35, 40], [-45, 45], [-35, 35]],
+  ['abdomen', '腰腹', '躯干', [-35, 40], [-35, 35], [-45, 45]],
   ['chest', '胸廓', '躯干', [-50, 50], [-65, 65], [-45, 45]],
   ['neck', '颈部', '躯干', [-35, 40], [-45, 45], [-33, 33]],
   ['head', '头部', '躯干', [-48, 55], [-76, 76], [-38, 38]],
@@ -11,18 +12,33 @@ const JOINT_DATA = [
   ['upperArmR', '右肩', '右臂', [-145, 55], [-105, 105], [-110, 80]],
   ['forearmR', '右肘', '右臂', [-145, 6], [-22, 22], [-28, 28]],
   ['handR', '右腕', '右臂', [-72, 72], [-48, 48], [-36, 36]],
-  ['thighL', '左髋', '左腿', [-118, 45], [-48, 48], [-43, 62]],
+  ['thighL', '左髋', '左腿', [-135, 45], [-48, 48], [-43, 80]],
   ['shinL', '左膝', '左腿', [-5, 147], [-8, 8], [-7, 7]],
   ['footL', '左踝', '左腿', [-45, 59], [-20, 20], [-33, 33]],
-  ['thighR', '右髋', '右腿', [-118, 45], [-48, 48], [-62, 43]],
+  ['footSoleL', '左脚掌', '左腿', [-35, 35], [-20, 20], [-25, 25]],
+  ['footHeelL', '左脚跟', '左腿', [-25, 25], [-14, 14], [-20, 20]],
+  ['footToeL', '左脚趾', '左腿', [-30, 45], [-20, 20], [-18, 18]],
+  ['thighR', '右髋', '右腿', [-135, 45], [-48, 48], [-80, 43]],
   ['shinR', '右膝', '右腿', [-5, 147], [-8, 8], [-7, 7]],
   ['footR', '右踝', '右腿', [-45, 59], [-20, 20], [-33, 33]],
+  ['footSoleR', '右脚掌', '右腿', [-35, 35], [-20, 20], [-25, 25]],
+  ['footHeelR', '右脚跟', '右腿', [-25, 25], [-14, 14], [-20, 20]],
+  ['footToeR', '右脚趾', '右腿', [-30, 45], [-20, 20], [-18, 18]],
 ];
 
 export const JOINTS = JOINT_DATA.map(([id, label, group, ...limits]) => ({ id, label, group, limits }));
+export const HIP_WIDTH_LIMITS = Object.freeze({ min:.8, max:1.4 });
+
+export const TORSO_CONTROLS = [
+  { id: 'chest', label: '胸廓' },
+  { id: 'abdomen', label: '腰腹' },
+  { id: 'pelvis', label: '臀位' },
+];
 
 const BY_ID = Object.fromEntries(JOINTS.map((joint) => [joint.id, joint]));
 const SIDES = ['L', 'R'];
+const FOOT_SEGMENTS = ['footSole','footHeel','footToe'];
+const OPTIONAL_JOINTS = new Set(['abdomen','neck',...SIDES.flatMap(side=>FOOT_SEGMENTS.map(id=>id+side))]);
 const EXTREMITIES = {
   handL: ['upperArmL', 'forearmL', 'handL'],
   handR: ['upperArmR', 'forearmR', 'handR'],
@@ -38,6 +54,24 @@ const EPSILON = 1e-8;
 
 const finite = (value, fallback = 0) => (Number.isFinite(value) ? value : fallback);
 const clamp = THREE.MathUtils.clamp;
+const signedDegrees = angle => ((angle + 540) % 360) - 180;
+
+export function torsoPoint(rig, id) {
+  const shape = rig.configuredShape(id);
+  if (shape) return shape.a.lerp(shape.b, .5);
+  const joint = rig.point(id);
+  if (id !== 'abdomen' || !joint) return joint;
+  const chestPivot = rig.point('chest');
+  if (!chestPivot) return null;
+  // Place the landmark above the pivot so it follows independent waist rotation.
+  const span = joint.distanceTo(chestPivot);
+  if (span < 1e-6) return null;
+  return joint.lerp(chestPivot, clamp(.08 * rig.size / span, .5, 1.8));
+}
+
+export function minimumFootHeight(rig, ankleId) {
+  return rig.surfaceBounds(ankleId)?.min.y ?? Math.min(...rig.supportPoints(ankleId).map(point=>point.y));
+}
 const roleName = (role) => ({ blue: '蓝方', red: '红方' })[role] ?? role;
 const jointName = (id) => BY_ID[id]?.label ?? id;
 
@@ -70,6 +104,17 @@ function firstNamed(model, names) {
   return null;
 }
 
+function fromWorldDisplacement(node, displacement) {
+  return displacement.clone().applyMatrix3(new THREE.Matrix3().setFromMatrix4(node.matrixWorld).invert());
+}
+
+function hasAncestor(node, ancestor) {
+  for (let parent = node?.parent; parent; parent = parent.parent) {
+    if (parent === ancestor) return true;
+  }
+  return false;
+}
+
 /**
  * World basis is +Y up, +Z character facing, +X anatomical left at zero yaw.
  * Edit angles use this neutral character basis even when a GLB bone has
@@ -79,6 +124,7 @@ export class ActorRig {
   constructor(role, model, map = {}) {
     this.role = role;
     this.model = model;
+    this.surfaces = map?.surfaces ?? {};
     this.root = new THREE.Group();
     this.root.name = role === 'blue' ? 'Blue actor' : 'Red actor';
     this.root.add(model);
@@ -98,7 +144,7 @@ export class ActorRig {
         toNative: node.getWorldQuaternion(new THREE.Quaternion()).invert(),
       });
     }
-    this.missing = JOINTS.map(({ id }) => id).filter((id) => id !== 'neck' && !this.hasJoint(id));
+    this.missing = JOINTS.map(({ id }) => id).filter((id) => !OPTIONAL_JOINTS.has(id) && !this.hasJoint(id));
     this.forearmAxes = new Map();
     for (const side of SIDES) {
       const id = 'forearm' + side;
@@ -120,18 +166,167 @@ export class ActorRig {
     this.soles = new Map();
     this.restShapes = new Map();
     this.configureShapes(map);
+    this.configureHipControls();
     for (const side of SIDES) {
       const ankleId = 'foot' + side;
       const ankle = this.point(ankleId);
       if (!ankle) continue;
-      const bounds = map?.surfaces?.[ankleId]?.bounds;
+      const bounds = this.surfaces[ankleId]?.bounds;
       const low = asVector(bounds?.min);
       const high = asVector(bounds?.max);
       const base = new THREE.Vector3(ankle.x, low?.y ?? 0, high?.z ?? ankle.z + 0.16 * this.size);
       const heel = new THREE.Vector3(ankle.x, low?.y ?? 0, low?.z ?? ankle.z - 0.06 * this.size);
-      const node = this.nodes.get(ankleId);
-      this.soles.set(ankleId, [node.worldToLocal(heel), node.worldToLocal(base)]);
+      // Retain the old rest anchors but attach each to the bone that now deforms its surface.
+      const references = [['footHeel',heel],['footToe',base]].map(([segment,point])=>{
+        const node = this.nodes.get(segment+side) ?? this.nodes.get('footSole'+side) ?? this.nodes.get(ankleId);
+        return {node,point:node.worldToLocal(point)};
+      });
+      this.soles.set(ankleId, references);
     }
+  }
+
+  configureHipControls() {
+    const pelvis = this.nodes.get('pelvis');
+    this.hipTorso = [this.nodes.get('abdomen'), this.nodes.get('chest')]
+      .find(node => pelvis && hasAncestor(node, pelvis));
+    this.hipPositionNodes = [pelvis, this.hipTorso].filter(Boolean);
+    this.hipLateralOffsets = new Map();
+    this.thighAxes = new Map();
+    this.activeThighRoll = new Map();
+    this.hipWidth = 1;
+
+    for (const side of SIDES) {
+      const thigh = this.nodes.get('thigh' + side);
+      const shin = this.nodes.get('shin' + side);
+      if (pelvis && thigh && hasAncestor(thigh, pelvis)) {
+        const distance = this.point('thigh' + side).sub(this.point('pelvis')).dot(RIGHT);
+        this.hipPositionNodes.push(thigh);
+        this.hipLateralOffsets.set(thigh, fromWorldDisplacement(thigh.parent, RIGHT.clone().multiplyScalar(distance)));
+      }
+      if (!thigh || !shin || !hasAncestor(shin, thigh)) continue;
+      // Counter-rotate the first child on the knee branch. This also handles
+      // a rig that installs a spacer bone between the thigh and shin.
+      let kneeBranch = shin;
+      while (kneeBranch.parent !== thigh) kneeBranch = kneeBranch.parent;
+      const axis = thigh.worldToLocal(this.point('shin' + side)).normalize();
+      if (axis.lengthSq() < EPSILON) continue;
+      const kneeAxis = kneeBranch.position.clone().normalize();
+      if (kneeAxis.lengthSq() >= EPSILON && kneeAxis.clone().cross(axis).lengthSq() >= EPSILON) continue;
+      const localForward = FORWARD.clone().transformDirection(thigh.matrixWorld.clone().invert());
+      const front = localForward.addScaledVector(axis, -localForward.dot(axis)).normalize();
+      if (front.lengthSq() < EPSILON) continue;
+      this.thighAxes.set(side, { thigh, kneeBranch, axis, front });
+    }
+
+    this.hipRestPositions = new Map(this.hipPositionNodes.map(node => [node, node.position.clone()]));
+    if (pelvis) this.configureHipWidthMorph(pelvis);
+  }
+
+  configureHipWidthMorph(pelvis) {
+    const mesh = this.surfaceMesh('pelvis');
+    const positions = mesh?.geometry.getAttribute('position');
+    if (!positions) return;
+    const existing = mesh.geometry.morphAttributes;
+    if (existing.normal || existing.color || (!mesh.geometry.morphTargetsRelative && existing.position?.length)) return;
+
+    const geometry = mesh.geometry.clone();
+    const meshToActor = this.root.matrixWorld.clone().invert().multiply(mesh.matrixWorld);
+    const actorToMesh = new THREE.Matrix3().setFromMatrix4(meshToActor).invert();
+    const pelvisX = this.root.worldToLocal(pelvis.getWorldPosition(new THREE.Vector3())).x;
+    const point = new THREE.Vector3();
+    const wider = [];
+    const narrower = [];
+    const increase = HIP_WIDTH_LIMITS.max - 1;
+    const decrease = HIP_WIDTH_LIMITS.min - 1;
+    for (let index = 0; index < positions.count; index++) {
+      point.fromBufferAttribute(positions, index).applyMatrix4(meshToActor);
+      point.set(point.x - pelvisX, 0, 0).applyMatrix3(actorToMesh);
+      wider.push(point.x * increase, point.y * increase, point.z * increase);
+      narrower.push(point.x * decrease, point.y * decrease, point.z * decrease);
+    }
+    const widenTarget = new THREE.Float32BufferAttribute(wider, 3);
+    const narrowTarget = new THREE.Float32BufferAttribute(narrower, 3);
+    widenTarget.name = 'Hip Width Widen';
+    narrowTarget.name = 'Hip Width Narrow';
+    const weights = mesh.morphTargetInfluences ?? [];
+    const positionTargets = geometry.morphAttributes.position ??= [];
+    this.hipWidthMorphIndex = positionTargets.length;
+    positionTargets.push(widenTarget, narrowTarget);
+    geometry.morphTargetsRelative = true;
+    mesh.geometry = geometry;
+    mesh.updateMorphTargets();
+    weights.forEach((weight, index) => { mesh.morphTargetInfluences[index] = weight; });
+    this.hipWidthMesh = mesh;
+  }
+
+  applyHipShape(shape) {
+    this.hipWidth = clamp(finite(shape?.width, 1), HIP_WIDTH_LIMITS.min, HIP_WIDTH_LIMITS.max);
+    const change = this.hipWidth - 1;
+    for (const [node, rest] of this.hipRestPositions) node.position.copy(rest);
+    for (const [node, displacement] of this.hipLateralOffsets) node.position.addScaledVector(displacement, change);
+    if (this.hipWidthMesh) {
+      const weights = this.hipWidthMesh.morphTargetInfluences;
+      weights[this.hipWidthMorphIndex] = clamp(change / (HIP_WIDTH_LIMITS.max - 1), 0, 1);
+      weights[this.hipWidthMorphIndex + 1] = clamp(-change / (1 - HIP_WIDTH_LIMITS.min), 0, 1);
+    }
+
+    this.root.updateWorldMatrix(true, true);
+    const pelvis = this.nodes.get('pelvis');
+    if (!pelvis?.parent || !shape?.offset) return;
+    const values = [0, 1, 2].map(index => clamp(finite(shape?.offset?.[index]), -.06, .06));
+    const displacement = new THREE.Vector3(...values).applyMatrix3(new THREE.Matrix3().setFromMatrix4(this.root.matrixWorld));
+    if (!displacement.lengthSq()) return;
+    // Both branches receive the same world delta converted through their own posed parent bases.
+    pelvis.position.add(fromWorldDisplacement(pelvis.parent, displacement));
+    if (this.hipTorso) this.hipTorso.position.sub(fromWorldDisplacement(this.hipTorso.parent, displacement));
+    this.root.updateWorldMatrix(true, true);
+  }
+
+  setThighRoll(side, angle) {
+    const chain = this.thighAxes.get(side);
+    const previous = this.activeThighRoll.get(side) ?? 0;
+    if (!chain || angle === previous) return;
+    const rotation = new THREE.Quaternion().setFromAxisAngle(chain.axis, (angle - previous) * DEG);
+    chain.thigh.quaternion.multiply(rotation);
+    chain.kneeBranch.quaternion.premultiply(rotation.invert());
+    this.activeThighRoll.set(side, angle);
+  }
+
+  withoutThighRoll(side, solve) {
+    const roll = this.activeThighRoll.get(side);
+    if (!roll) return solve();
+    this.setThighRoll(side, 0);
+    this.root.updateWorldMatrix(true, true);
+    try {
+      return solve();
+    } finally {
+      this.setThighRoll(side, roll);
+      this.root.updateWorldMatrix(true, true);
+    }
+  }
+
+  thighFrontDirection(side) {
+    const chain = this.thighAxes.get(side);
+    if (!chain) return null;
+    chain.thigh.updateWorldMatrix(true, false);
+    const axis = chain.axis.clone().transformDirection(chain.thigh.matrixWorld);
+    const front = chain.front.clone().transformDirection(chain.thigh.matrixWorld);
+    return front.addScaledVector(axis, -front.dot(axis)).normalize();
+  }
+
+  jointParentQuaternion(id, target = new THREE.Quaternion()) {
+    const parent = this.nodes.get(id)?.parent;
+    if (!parent) return null;
+    parent.getWorldQuaternion(target);
+    if (id.startsWith('shin')) {
+      const side = id.at(-1);
+      const chain = this.thighAxes.get(side);
+      const roll = this.activeThighRoll.get(side);
+      if (roll && parent === chain?.thigh) {
+        target.multiply(new THREE.Quaternion().setFromAxisAngle(chain.axis, -roll * DEG));
+      }
+    }
+    return target;
   }
 
   alignBendFrame(id, end) {
@@ -147,7 +342,7 @@ export class ActorRig {
   }
 
   configureShapes(map) {
-    for (const id of ['head', 'chest', 'pelvis']) {
+    for (const id of ['head', 'chest', 'abdomen', 'pelvis']) {
       const node = this.nodes.get(id);
       const bounds = map?.surfaces?.[id]?.bounds;
       const low = asVector(bounds?.min);
@@ -184,7 +379,7 @@ export class ActorRig {
     const node = this.nodes.get(id);
     const rest = this.restShapes.get(id);
     return node && rest ? {
-      actor: this.role, part: id, radius: rest.radius,
+      actor: this.role, part: id, radius: rest.radius * (id === 'pelvis' ? Math.sqrt(this.hipWidth) : 1),
       a: node.localToWorld(rest.a.clone()), b: node.localToWorld(rest.b.clone()),
     } : null;
   }
@@ -223,15 +418,23 @@ export class ActorRig {
 
     const radial = Math.sign(base.node.position.x);
     if (!radial) return;
-    // Close the thumb toward the palm, then turn its tip across the outside of the index finger.
     const openBase = tip.node.position.clone().applyQuaternion(base.rest).normalize();
-    const closedBase = new THREE.Vector3(radial * .10, .57, .81).normalize();
-    base.opposed = new THREE.Quaternion().setFromUnitVectors(openBase, closedBase).multiply(base.rest);
-
     const openTip = base.node.worldToLocal(end).sub(tip.node.position).normalize();
-    const closedTip = new THREE.Vector3(-radial * .76, .64, .13).normalize()
-      .applyQuaternion(base.opposed.clone().invert());
-    tip.opposed = new THREE.Quaternion().setFromUnitVectors(openTip, closedTip).multiply(tip.rest);
+    const opposed = (baseDirection, tipDirection) => {
+      const baseRotation = new THREE.Quaternion()
+        .setFromUnitVectors(openBase, baseDirection.normalize()).multiply(base.rest);
+      const tipRotation = new THREE.Quaternion()
+        .setFromUnitVectors(openTip, tipDirection.normalize().applyQuaternion(baseRotation.clone().invert()))
+        .multiply(tip.rest);
+      return [baseRotation, tipRotation];
+    };
+    [base.opposed, tip.opposed] = opposed(
+      new THREE.Vector3(radial * .10, .57, .81), new THREE.Vector3(-radial * .76, .64, .13),
+    );
+    // Lead with the thumb towards the outer face of the curled fingers before crossing the index side.
+    [base.fistOpposed, tip.fistOpposed] = opposed(
+      new THREE.Vector3(radial * .20, .20, .92), new THREE.Vector3(-radial * .52, .34, .76),
+    );
   }
 
   hasJoint(id) {
@@ -262,21 +465,27 @@ export class ActorRig {
     );
   }
 
-  angles(id, localQuaternion) {
+  jointEulerAngles(id, localQuaternion) {
     const bind = this.bind.get(id);
     const delta = bind.toNative.clone().invert().multiply(bind.quat.clone().invert())
       .multiply(localQuaternion).multiply(bind.toNative).normalize();
     const angle = new THREE.Euler().setFromQuaternion(delta, AXES_ORDER);
-    return clampJoint(id, [angle.x / DEG, angle.y / DEG, angle.z / DEG]);
+    return [angle.x / DEG, angle.y / DEG, angle.z / DEG];
+  }
+
+  angles(id, localQuaternion) {
+    return clampJoint(id, this.jointEulerAngles(id, localQuaternion));
   }
 
   apply(pose = createPose()) {
     this.pose = pose;
     this.limitIssues = [];
     this.pinned = [];
+    for (const side of SIDES) this.setThighRoll(side, 0);
     const movement = [0, 1, 2].map((axis) => finite(pose.position?.[axis]));
     this.root.position.set(...movement);
-    this.root.rotation.set(0, finite(pose.yaw) * DEG, 0);
+    const [pitch,yawOffset,roll] = [0,1,2].map(axis => finite(pose.attitude?.[axis]));
+    this.root.rotation.set(pitch * DEG,(finite(pose.yaw) + yawOffset) * DEG,roll * DEG,'YXZ');
     for (const id of this.nodes.keys()) {
       const requested = pose.joints?.[id] ?? [];
       const valid = clampJoint(id, requested);
@@ -288,16 +497,21 @@ export class ActorRig {
       }
       this.setJoint(id, valid);
     }
+    const thumbTarget = new THREE.Quaternion();
     for (const side of SIDES) {
       this.rollForearm(side, finite(pose.forearmRoll?.[side]));
       const amount = clamp(finite(pose.fists?.[side]), 0, 1);
       const thumb = clamp(finite(pose.thumbs?.[side]), 0, 1);
-      for (const { node, rest, range, opposed } of this.fingers.get(side)) {
+      const fistBlend = THREE.MathUtils.smoothstep(amount, .35, .9);
+      for (const { node, rest, range, opposed, fistOpposed } of this.fingers.get(side)) {
         node.quaternion.copy(rest).multiply(new THREE.Quaternion().setFromAxisAngle(RIGHT, amount * range));
-        if (opposed && thumb) node.quaternion.slerp(opposed, thumb);
+        if (opposed && thumb) {
+          thumbTarget.copy(opposed).slerp(fistOpposed, fistBlend);
+          node.quaternion.slerp(thumbTarget, thumb);
+        }
       }
     }
-    this.root.updateWorldMatrix(true, true);
+    this.applyHipShape(pose.hipShape);
     for (const id of Object.keys(EXTREMITIES)) {
       const target = asVector(pose.pins?.[id]);
       if (!target) continue;
@@ -317,10 +531,17 @@ export class ActorRig {
       }
       this.pinned.push({ id, target, distance: solution.distance });
     }
+    for (const side of SIDES) this.setThighRoll(side, clamp(finite(pose.thighRoll?.[side]), -180, 180));
+    if (SIDES.some(side => this.activeThighRoll.get(side))) this.root.updateWorldMatrix(true, true);
     return this;
   }
 
   aimJoint(proximalId, distalId, destination) {
+    const side = proximalId.startsWith('thigh') || proximalId.startsWith('shin') ? proximalId.at(-1) : null;
+    return this.withoutThighRoll(side, () => this.aimUnrolled(proximalId, distalId, destination));
+  }
+
+  aimUnrolled(proximalId, distalId, destination) {
     const bone = this.nodes.get(proximalId);
     const base = this.point(proximalId);
     const current = this.point(distalId).sub(base);
@@ -329,9 +550,22 @@ export class ActorRig {
     const twist = new THREE.Quaternion().setFromUnitVectors(current.normalize(), next.normalize());
     const world = twist.multiply(bone.getWorldQuaternion(new THREE.Quaternion()));
     const parentInverse = bone.parent.getWorldQuaternion(new THREE.Quaternion()).invert();
-    const angles = this.angles(proximalId, parentInverse.multiply(world));
+    const raw = this.jointEulerAngles(proximalId, parentInverse.multiply(world));
+    const angles = clampJoint(proximalId, raw);
     this.setJoint(proximalId, angles);
     this.root.updateWorldMatrix(true, true);
+    if (proximalId.startsWith('thigh') && raw.some((angle, axis) => angle !== angles[axis])) {
+      // YZX has two equivalent Euler branches. Clamping only the principal one
+      // can send a hip back the other way when the pointer crosses 90 degrees.
+      const [x,y,z] = raw;
+      const alternate = clampJoint(proximalId, [signedDegrees(x+180), signedDegrees(y+180), signedDegrees(180-z)]);
+      const alignment = this.point(distalId).sub(base).normalize().dot(next);
+      this.setJoint(proximalId, alternate);
+      this.root.updateWorldMatrix(true, true);
+      if (this.point(distalId).sub(base).normalize().dot(next) > alignment + EPSILON) return alternate;
+      this.setJoint(proximalId, angles);
+      this.root.updateWorldMatrix(true, true);
+    }
     return angles;
   }
 
@@ -340,6 +574,11 @@ export class ActorRig {
    * pole point. Caller can commit the returned local angles to a keyframe.
    */
   reach(joint, destination, pole) {
+    const side = joint === 'footL' || joint === 'footR' ? joint.at(-1) : null;
+    return this.withoutThighRoll(side, () => this.reachUnrolled(joint, destination, pole));
+  }
+
+  reachUnrolled(joint, destination, pole) {
     const chain = EXTREMITIES[joint];
     const target = asVector(destination);
     if (!target || !chain || chain.some((id) => !this.hasJoint(id))) return null;
@@ -363,8 +602,8 @@ export class ActorRig {
       direction.addScaledVector(axis, -direction.dot(axis));
       if (direction.lengthSq() < EPSILON) continue;
       const middle = start.clone().addScaledVector(axis, along).addScaledVector(direction.normalize(), height);
-      const firstAngles = this.aimJoint(chain[0], chain[1], middle);
-      const secondAngles = this.aimJoint(chain[1], chain[2], wanted);
+      const firstAngles = this.aimUnrolled(chain[0], chain[1], middle);
+      const secondAngles = this.aimUnrolled(chain[1], chain[2], wanted);
       const point = this.point(joint);
       const error = point.distanceTo(target);
       if (firstAngles && secondAngles && (!best || error + 0.002 < best.distance)) {
@@ -401,9 +640,50 @@ export class ActorRig {
   }
 
   supportPoints(id) {
-    const node = this.nodes.get(id);
     const sole = this.soles.get(id);
-    return node && sole ? sole.map((point) => node.localToWorld(point.clone())) : [];
+    return sole ? sole.map(({node,point})=>node.localToWorld(point.clone())) : [];
+  }
+
+  surfaceMesh(id) {
+    const stem = id.replace(/^upperArm/,'upper_arm').replace(/^foot(Sole|Heel|Toe)/,(_,name)=>'foot_'+name.toLowerCase())
+      .replace(/([LR])$/,'_$1');
+    const mapped = this.surfaces[id]?.node;
+    for (const name of [mapped,(this.modelVariant ?? this.role)+'_'+stem]) {
+      if (!name) continue;
+      const object = this.model.getObjectByName(name);
+      if (object?.isMesh && object.geometry) return object;
+    }
+    return null;
+  }
+
+  surfaceMeshes(id) {
+    const parts = /^foot[LR]$/.test(id) ? [id,...FOOT_SEGMENTS.map(part=>part+id.at(-1))] : [id];
+    return [...new Set(parts.map(part=>this.surfaceMesh(part)).filter(Boolean))];
+  }
+
+  surfaceBounds(id) {
+    const box = new THREE.Box3();
+    for (const mesh of this.surfaceMeshes(id)) {
+      // A skinned mesh refreshes its inverse bind matrix in updateMatrixWorld.
+      mesh.updateMatrixWorld(false);
+      box.expandByObject(mesh,true);
+    }
+    return box.isEmpty() ? null : box;
+  }
+
+  minimumFootPoint(id) {
+    const vertex = new THREE.Vector3();
+    let lowest = null;
+    for (const mesh of this.surfaceMeshes(id)) {
+      mesh.updateMatrixWorld(false);
+      const positions = mesh.geometry.getAttribute('position');
+      if (!positions) continue;
+      for (let index=0;index<positions.count;index++) {
+        mesh.getVertexPosition(index,vertex).applyMatrix4(mesh.matrixWorld);
+        if (!lowest || vertex.y<lowest.y) lowest = vertex.clone();
+      }
+    }
+    return lowest;
   }
 
   capsule(part, a, b, radius) {
@@ -549,7 +829,9 @@ export function probeScene(actors, { contacts = [], floorY = 0, tolerance = 0.02
     for (const side of SIDES) {
       const joint = 'foot' + side;
       const support = actor.supportPoints(joint);
-      const low = support.reduce((best, point) => !best || point.y < best.y ? point : best, null);
+      const articulated = FOOT_SEGMENTS.some(part=>actor.hasJoint(part+side));
+      const low = (articulated && actor.minimumFootPoint(joint)) ||
+        support.reduce((best, point)=>!best || point.y<best.y ? point : best,null);
       if (low && low.y < floorY - tolerance) {
         issues.push({ type: 'floor', severity: 'error', actors: [actor.role], joint, point: low.toArray(),
           depth: floorY - low.y, message: roleName(actor.role) + jointName(joint) + '低于地面' });

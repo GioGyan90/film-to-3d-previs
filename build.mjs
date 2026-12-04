@@ -9,6 +9,19 @@ const assets = {
   blue: (await readFile(file('public/assets/blue.glb'))).toString('base64'),
   red: (await readFile(file('public/assets/red.glb'))).toString('base64'),
 };
+const referencesDir = file('public/form-references/');
+let references = {};
+try {
+  const manifest = JSON.parse(await readFile(new URL('index.json',referencesDir),'utf8'));
+  references = Object.fromEntries(await Promise.all(Object.entries(manifest).map(async ([id, entry]) => {
+    const { file: image, ...description } = entry;
+    if (!/^[a-z0-9-]+[.]jpg$/.test(image)) throw new Error('Invalid pose reference image: '+id);
+    const buffer = await readFile(new URL(image,referencesDir));
+    return [id,{...description,image:'data:image/jpeg;base64,'+buffer.toString('base64')}];
+  })));
+} catch (error) {
+  if (error.code !== 'ENOENT' || error.path !== fileURLToPath(new URL('index.json',referencesDir))) throw error;
+}
 const { outputFiles } = await build({
   entryPoints: ['./src/main.js'],
   absWorkingDir: fileURLToPath(file('.')),
@@ -20,12 +33,13 @@ const { outputFiles } = await build({
   legalComments: 'inline',
 });
 const html = await readFile(file('index.html'), 'utf8');
-const css = await readFile(file('src/studio.css'), 'utf8');
+const css = (await Promise.all(['src/studio.css','src/pose-alignment.css'].map(path => readFile(file(path), 'utf8')))).join('\n');
 const license = await readFile(file('node_modules/three/LICENSE'), 'utf8');
 await mkdir(file('dist'), { recursive: true });
 
 async function writePage(name, experiment) {
-  let payload = 'globalThis.STUDIO_ASSETS='+ JSON.stringify(assets) +';\n';
+  let payload = 'globalThis.STUDIO_ASSETS='+ JSON.stringify(assets) +';\n'
+    +'globalThis.STUDIO_FORM_REFERENCES='+JSON.stringify(references)+';\n';
   if (experiment) payload += 'globalThis.STUDIO_EXPERIMENT='+ JSON.stringify(experiment) +';\n';
   const script = (payload + outputFiles[0].text).replace(/<\/script/gi, '<\\/script');
   const result = html.replace('<!-- STUDIO_STYLE -->', () => '<style>\n'+css+'\n</style>')

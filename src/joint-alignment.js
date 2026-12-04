@@ -41,8 +41,9 @@ export function readJointDirection(rig, chain) {
   lower.normalize();
   const chord = span.normalize();
   // Read the hinge before the lower bone's pose, so a twisted knee or elbow cannot rotate its own baseline.
+  const parentRotation = rig.jointParentQuaternion?.(middle, new Quaternion()) ?? node.parent.getWorldQuaternion(new Quaternion());
   const hinge = hingeAxis.clone().applyQuaternion(bind.toNative).applyQuaternion(bind.quat)
-    .applyQuaternion(node.parent.getWorldQuaternion(new Quaternion()));
+    .applyQuaternion(parentRotation);
   const normal = across(hinge, arm);
   if (normal.lengthSq() < epsilon) return null;
   normal.normalize();

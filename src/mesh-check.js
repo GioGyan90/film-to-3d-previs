@@ -124,7 +124,7 @@ function surface(mesh, region) {
   }
   if (!triangles.length) return null;
   const samples = region ? [...new Set(triangles.flatMap(triangle => triangle.points))] : vertices;
-  return { tree: tree(triangles), vertices: samples, closed: !region && closedShell(geometry, faces) };
+  return { mesh,tree:tree(triangles),vertices:samples,closed:!region && closedShell(geometry,faces) };
 }
 
 function makeSceneReader(actors) {
@@ -137,7 +137,8 @@ function makeSceneReader(actors) {
     if (cache.has(key)) return cache.get(key);
     const stem = part.replace(/^upperArm/, 'upper_arm').replace(/([LR])$/, '_$1');
     const actor = indexed.get(role);
-    const mesh = actor?.model?.getObjectByName(role + '_' + stem);
+    const meshes = actor?.surfaceMeshes?.(part) ??
+      [actor?.model?.getObjectByName((actor.modelVariant ?? role)+'_'+stem)];
     let region;
     if (omitAttachment) {
       const start = actor?.point?.(part);
@@ -148,7 +149,8 @@ function makeSceneReader(actors) {
       const cut = start.lerp(end, part.startsWith('upperArm') ? .68 : .62);
       region = new Plane().setFromNormalAndCoplanarPoint(direction, cut);
     }
-    const result = surface(mesh, region);
+    const parts = meshes.map(mesh=>surface(mesh,region)).filter(Boolean);
+    const result = parts.length ? parts : null;
     cache.set(key, result);
     return result;
   };
@@ -231,16 +233,27 @@ function crossing(a, b) {
     b.vertices.find(point => pointInside(point, a)) ?? overlapWitness(boundary, a, b);
 }
 
+function crossingParts(left,right) {
+  for (const first of left) for (const second of right) {
+    if (first.mesh===second.mesh) continue;
+    const point = crossing(first,second);
+    if (point) return point;
+  }
+  return null;
+}
+
 function surfaceDistance(a, b) {
   const intersect = crossing(a, b);
   if (intersect) return { gap: 0, point: intersect.toArray(), intersection: true };
 
   let best = Infinity;
   const point = new Vector3(), left = new Vector3(), right = new Vector3();
+  const normal = new Vector3();
   const update = (distance, first, second) => {
     if (distance >= best) return;
     best = distance;
     point.copy(first).lerp(second, 0.5);
+    normal.subVectors(second,first).normalize();
   };
   searchPairs(a.tree, b.tree, () => best, (first, second) => {
     for (const vertex of first.points) {
@@ -259,7 +272,7 @@ function surfaceDistance(a, b) {
     }
     return best <= EPSILON_SQUARED;
   });
-  return { gap: Math.sqrt(best), point: point.toArray(), intersection: false };
+  return { gap: Math.sqrt(best), point: point.toArray(), normal: normal.toArray(), intersection: false };
 }
 
 const contactRole = endpoint => endpoint?.role ?? endpoint?.actor;
@@ -268,11 +281,29 @@ const contactPart = endpoint => endpoint?.joint ?? endpoint?.part;
 function resolveContact(read, contact) {
   const left = read(contactRole(contact?.a), contactPart(contact?.a));
   const right = read(contactRole(contact?.b), contactPart(contact?.b));
-  return left && right && left !== right ? surfaceDistance(left, right) : null;
+  if (!left || !right || left===right) return null;
+  let closest = null;
+  for (const first of left) for (const second of right) {
+    if (first.mesh===second.mesh) continue;
+    const result = surfaceDistance(first,second);
+    if (result.intersection) return result;
+    if (!closest || result.gap<closest.gap) closest = result;
+  }
+  return closest;
 }
 
 export function measureMeshContact(actors, contact) {
   return resolveContact(makeSceneReader(actors), contact);
+}
+
+export function thighTorsoIntersections(actor, part) {
+  const read = makeSceneReader([actor]);
+  const thigh = read(actor.role, part, true);
+  if (!thigh) return [];
+  return ['chest', 'pelvis'].filter(body => {
+    const surface = read(actor.role, body);
+    return surface && crossingParts(surface, thigh);
+  });
 }
 
 /** Precision checks on the evaluated geometry for a single presented pose. */
@@ -288,7 +319,7 @@ export function inspectMeshes(actors, contacts = []) {
         const joined = (body === 'chest' && part.startsWith('upperArm')) ||
           ((body === 'pelvis' || body === 'chest') && part.startsWith('thigh'));
         const limb = read(role, part, joined);
-        const point = limb && crossing(torso, limb);
+        const point = limb && crossingParts(torso,limb);
         if (!point) continue;
         issues.push({
           type: 'mesh-self-overlap', severity: 'error', actors: [role], parts: [part, body],
